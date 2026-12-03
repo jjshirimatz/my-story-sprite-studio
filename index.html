@@ -1,1 +1,1398 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Story Sprite Studio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#10141e;
+    color:#eee;
+    font:15px system-ui;
+}
+
+header{
+    padding:18px;
+    background:#202638;
+    font-size:21px;
+    font-weight:bold;
+}
+
+main{
+    max-width:1000px;
+    margin:auto;
+    padding:12px;
+    display:grid;
+    gap:12px;
+}
+
+section{
+    background:#202638;
+    border-radius:12px;
+    padding:14px;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    background:#7860e8;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:10px;
+    margin:3px;
+    cursor:pointer;
+}
+
+input[type=number]{
+    width:75px;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+label{
+    display:block;
+    margin:8px 0;
+}
+
+canvas{
+    max-width:100%;
+    height:auto;
+    background:repeating-conic-gradient(
+        #353b49 0% 25%,
+        #454b59 0% 50%
+    ) 0 0/24px 24px;
+}
+
+#preview{
+    display:block;
+    margin:auto;
+    max-height:55vh;
+    touch-action:none;
+}
+
+#items{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(85px,1fr));
+    gap:8px;
+}
+
+#items button{
+    background:#30384a;
+    padding:4px;
+    overflow:hidden;
+}
+
+#items button.active{
+    outline:2px solid #ad9aff;
+}
+
+#items canvas{
+    width:100%;
+}
+
+small{
+    color:#b9bfd0;
+}
+
+input[type=file]{
+    max-width:100%;
+}
+
+h3{
+    margin:0 0 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    My Story · Sprite Studio
+</header>
+
+<main>
+
+<!-- IMPORT SECTION -->
+
+<section>
+
+<h3>1. Import assets</h3>
+
+<label>
+    Sprite sheet
+    <input id="sheet"
+           type="file"
+           accept="image/*">
+</label>
+
+<label>
+    Rows
+    <input id="rows"
+           type="number"
+           min="1"
+           max="30"
+           value="3">
+
+    Columns
+    <input id="cols"
+           type="number"
+           min="1"
+           max="30"
+           value="4">
+</label>
+
+<button id="slice">
+    Slice grid
+</button>
+
+<label>
+    Or import individual PNGs
+
+    <input id="files"
+           type="file"
+           accept="image/*"
+           multiple>
+</label>
+
+<label>
+    <input id="clean"
+           type="checkbox"
+           checked>
+
+    Keep largest connected object
+    (remove detached labels)
+</label>
+
+<small>
+    Use transparent PNGs.
+    Grid cuts must not cross objects.
+    Import replaces current assets.
+</small>
+
+<p id="status">
+    Choose images to begin.
+</p>
+
+</section>
+
+<!-- ALIGNMENT SECTION -->
+
+<section>
+
+<h3>2. Align sprites</h3>
+
+<canvas id="preview"
+        width="512"
+        height="512">
+</canvas>
+
+<label>
+    <input id="guides"
+           type="checkbox"
+           checked>
+
+    Show anchor (256, 190)
+</label>
+
+<label>
+    <input id="ghost"
+           type="checkbox">
+
+    Overlay first sprite as reference
+</label>
+
+<label>
+    Face reference (preview only)
+
+    <input id="face"
+           type="file"
+           accept="image/*">
+</label>
+
+<label>
+    Face mouth X
+
+    <input id="fx"
+           type="range"
+           min="0"
+           max="512"
+           value="256">
+</label>
+
+<label>
+    Face mouth Y
+
+    <input id="fy"
+           type="range"
+           min="0"
+           max="512"
+           value="350">
+</label>
+
+<label>
+    Face mouth scale
+
+    <input id="fs"
+           type="range"
+           min="10"
+           max="100"
+           value="40">
+</label>
+
+<label>
+    X offset
+    <span id="xv"></span>
+
+    <input id="x"
+           type="range"
+           min="-256"
+           max="256"
+           value="0">
+</label>
+
+<label>
+    Y offset
+    <span id="yv"></span>
+
+    <input id="y"
+           type="range"
+           min="-256"
+           max="256"
+           value="0">
+</label>
+
+<label>
+    Scale
+    <span id="sv"></span>
+
+    <input id="scale"
+           type="range"
+           min="10"
+           max="200"
+           value="100">
+</label>
+
+<label>
+    Filename
+    <input id="name">
+</label>
+
+<button id="anchor">
+    Pick anchor on image
+</button>
+
+<button id="reset">
+    Reset selected
+</button>
+
+<button id="auto">
+    Auto align all
+</button>
+
+<button id="play">
+    Play poses
+</button>
+
+<button id="stop">
+    Stop
+</button>
+
+<label>
+    Preview speed
+
+    <input id="speed"
+           type="range"
+           min="1"
+           max="15"
+           value="6">
+</label>
+
+</section>
+
+<!-- SPRITE LIST -->
+
+<section>
+
+<h3>3. Sprites</h3>
+
+<div id="items"></div>
+
+<button id="export">
+    Export ZIP
+</button>
+
+</section>
+
+</main>
+
+<script>
+
+/* ===================================
+   MY STORY SPRITE STUDIO
+   VERSION 1.0
+=================================== */
+
+const $ = id => document.getElementById(id);
+
+const N = 512;
+const AX = 256;
+const AY = 190;
+
+let sprites = [];
+let selected = 0;
+let sheet = null;
+let face = null;
+let timer = null;
+let picking = false;
+let baseScale = 1;
+
+
+/* CREATE CANVAS */
+
+function canvas(w,h){
+
+    let c = document.createElement('canvas');
+
+    c.width = w;
+    c.height = h;
+
+    return c;
+}
+
+
+/* LOAD IMAGE */
+
+function load(f){
+
+    return new Promise((res,rej)=>{
+
+        let u = URL.createObjectURL(f);
+        let im = new Image();
+
+        im.onload = ()=>{
+
+            URL.revokeObjectURL(u);
+
+            res(im);
+        };
+
+        im.onerror = ()=>{
+
+            URL.revokeObjectURL(u);
+
+            rej(Error('Cannot open image'));
+        };
+
+        im.src = u;
+    });
+}
+
+
+/* STATUS */
+
+function status(s){
+
+    $('status').textContent = s;
+}
+
+
+/* STOP ANIMATION */
+
+function stop(){
+
+    clearInterval(timer);
+
+    timer = null;
+}
+
+
+/* ===================================
+   REMOVE LABELS AND TRANSPARENT SPACE
+=================================== */
+
+function crop(c){
+
+    let ctx = c.getContext(
+        '2d',
+        {willReadFrequently:true}
+    );
+
+    let w = c.width;
+    let h = c.height;
+
+    let d = ctx.getImageData(0,0,w,h);
+    let p = d.data;
+
+    if($('clean').checked){
+
+        let seen = new Uint8Array(w*h);
+
+        let q = new Int32Array(w*h);
+
+        let best = [];
+
+        for(let i=0;i<w*h;i++){
+
+            if(
+                seen[i] ||
+                p[i*4+3]<24
+            ) continue;
+
+            let a = 0;
+            let b = 1;
+
+            q[0] = i;
+            seen[i] = 1;
+
+            while(a<b){
+
+                let k = q[a++];
+                let x = k%w;
+
+                let neighbors = [
+
+                    x>0 ? k-1 : -1,
+
+                    x<w-1 ? k+1 : -1,
+
+                    k-w,
+
+                    k+w
+                ];
+
+                for(let j of neighbors){
+
+                    if(
+                        j>=0 &&
+                        j<w*h &&
+                        !seen[j] &&
+                        p[j*4+3]>=24
+                    ){
+
+                        seen[j] = 1;
+
+                        q[b++] = j;
+                    }
+                }
+            }
+
+            if(b>best.length){
+
+                best = Array.from(
+                    q.subarray(0,b)
+                );
+            }
+        }
+
+        if(best.length){
+
+            let keep = new Uint8Array(w*h);
+
+            for(let i of best){
+
+                keep[i] = 1;
+            }
+
+            for(let i=0;i<w*h;i++){
+
+                if(!keep[i]){
+
+                    p[i*4+3] = 0;
+                }
+            }
+
+            ctx.putImageData(d,0,0);
+        }
+    }
+
+    let l = w;
+    let r = -1;
+    let t = h;
+    let b = -1;
+
+    for(let y=0;y<h;y++){
+
+        for(let x=0;x<w;x++){
+
+            if(p[(y*w+x)*4+3]>0){
+
+                l = Math.min(l,x);
+                r = Math.max(r,x);
+
+                t = Math.min(t,y);
+                b = Math.max(b,y);
+            }
+        }
+    }
+
+    if(r<l){
+
+        return null;
+    }
+
+    let out = canvas(
+        r-l+1,
+        b-t+1
+    );
+
+    out.getContext('2d').drawImage(
+
+        c,
+
+        l,
+        t,
+
+        out.width,
+        out.height,
+
+        0,
+        0,
+
+        out.width,
+        out.height
+    );
+
+    return out;
+}
+
+
+/* ADD SPRITE */
+
+function add(c,name){
+
+    let im = crop(c);
+
+    if(!im) return;
+
+    sprites.push({
+
+        im:im,
+
+        name:name,
+
+        ax:im.width/2,
+
+        ay:im.height*.12,
+
+        x:0,
+
+        y:0,
+
+        s:100
+    });
+}
+
+
+/* FINISH IMPORT */
+
+function finish(){
+
+    baseScale = Math.min(
+
+        1,
+
+        340/Math.max(
+
+            1,
+
+            ...sprites.map(s=>
+                Math.max(
+                    s.im.width,
+                    s.im.height
+                )
+            )
+        )
+    );
+
+    selected = 0;
+
+    sync();
+
+    status(
+        sprites.length +
+        ' sprites imported. Check each crop and anchor.'
+    );
+}
+
+
+/* RESET PROJECT */
+
+function resetAll(){
+
+    stop();
+
+    sprites = [];
+
+    picking = false;
+}
+
+
+/* ===================================
+   IMPORT SPRITE SHEET
+=================================== */
+
+$('sheet').onchange = async e=>{
+
+    try{
+
+        sheet = await load(
+            e.target.files[0]
+        );
+
+        status(
+            'Sheet ready. Set rows and columns, then Slice grid.'
+        );
+
+    }catch(e){
+
+        status(e.message);
+    }
+};
+
+
+/* ===================================
+   SLICE SPRITE GRID
+=================================== */
+
+$('slice').onclick = ()=>{
+
+    if(!sheet){
+
+        return status(
+            'Choose a sheet first'
+        );
+    }
+
+    let r = +$('rows').value;
+    let c = +$('cols').value;
+
+    if(
+
+        !Number.isInteger(r) ||
+
+        !Number.isInteger(c) ||
+
+        r<1 ||
+
+        c<1 ||
+
+        r*c>300
+
+    ){
+
+        return status('Invalid grid');
+    }
+
+    resetAll();
+
+    for(let y=0;y<r;y++){
+
+        for(let x=0;x<c;x++){
+
+            let l = Math.round(
+                x*sheet.width/c
+            );
+
+            let t = Math.round(
+                y*sheet.height/r
+            );
+
+            let w = Math.round(
+                (x+1)*sheet.width/c
+            )-l;
+
+            let h = Math.round(
+                (y+1)*sheet.height/r
+            )-t;
+
+            if(w<1 || h<1){
+
+                continue;
+            }
+
+            let a = canvas(w,h);
+
+            a.getContext('2d').drawImage(
+
+                sheet,
+
+                l,t,w,h,
+
+                0,0,w,h
+            );
+
+            add(
+                a,
+                'mouth_'+(y*c+x+1)
+            );
+        }
+    }
+
+    finish();
+};
+
+
+/* ===================================
+   IMPORT INDIVIDUAL PNG FILES
+=================================== */
+
+$('files').onchange = async e=>{
+
+    resetAll();
+
+    try{
+
+        let files = Array.from(
+            e.target.files
+        );
+
+        files.sort((a,b)=>
+
+            a.name.localeCompare(
+
+                b.name,
+
+                undefined,
+
+                {numeric:true}
+            )
+        );
+
+        for(let f of files){
+
+            let im = await load(f);
+
+            let c = canvas(
+                im.width,
+                im.height
+            );
+
+            c.getContext('2d').drawImage(
+                im,0,0
+            );
+
+            add(
+
+                c,
+
+                f.name.replace(/\.[^.]+$/,'')
+            );
+        }
+
+        finish();
+
+    }catch(e){
+
+        status(e.message);
+    }
+};
+
+
+/* ===================================
+   DRAW SPRITE WITH ANCHOR
+=================================== */
+
+function draw(ctx,s,alpha=1){
+
+    if(!s) return;
+
+    let k = baseScale*s.s/100;
+
+    ctx.save();
+
+    ctx.globalAlpha = alpha;
+
+    ctx.drawImage(
+
+        s.im,
+
+        AX+s.x-s.ax*k,
+
+        AY+s.y-s.ay*k,
+
+        s.im.width*k,
+
+        s.im.height*k
+    );
+
+    ctx.restore();
+}
+
+
+/* ===================================
+   RENDER PREVIEW
+=================================== */
+
+function render(){
+
+    let c = $('preview');
+
+    let ctx = c.getContext('2d');
+
+    ctx.clearRect(0,0,N,N);
+
+    let s = sprites[selected];
+
+    /* FACE REFERENCE */
+
+    if(face){
+
+        let k = Math.min(
+
+            N/face.width,
+
+            N/face.height
+        );
+
+        ctx.drawImage(
+
+            face,
+
+            (N-face.width*k)/2,
+
+            (N-face.height*k)/2,
+
+            face.width*k,
+
+            face.height*k
+        );
+
+        ctx.save();
+
+        ctx.translate(
+
+            +$('fx').value,
+
+            +$('fy').value
+        );
+
+        ctx.scale(
+
+            +$('fs').value/100,
+
+            +$('fs').value/100
+        );
+
+        ctx.translate(-AX,-AY);
+    }
+
+
+    /* NEUTRAL REFERENCE OVERLAY */
+
+    if(
+        $('ghost').checked &&
+        selected!==0
+    ){
+
+        draw(
+            ctx,
+            sprites[0],
+            .25
+        );
+    }
+
+
+    /* DRAW CURRENT SPRITE */
+
+    draw(ctx,s);
+
+
+    /* ANCHOR GUIDES */
+
+    if($('guides').checked){
+
+        ctx.strokeStyle = '#69aaff';
+
+        ctx.setLineDash([6,5]);
+
+        ctx.beginPath();
+
+        ctx.moveTo(AX,0);
+        ctx.lineTo(AX,N);
+
+        ctx.moveTo(0,AY);
+        ctx.lineTo(N,AY);
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#ff5252';
+
+        ctx.beginPath();
+
+        ctx.arc(
+            AX,
+            AY,
+            5,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+    }
+
+    if(face){
+
+        ctx.restore();
+    }
+}
+
+
+/* ===================================
+   SYNC CONTROLS
+=================================== */
+
+function sync(){
+
+    let s = sprites[selected];
+
+    if(s){
+
+        $('x').value = s.x;
+
+        $('y').value = s.y;
+
+        $('scale').value = s.s;
+
+        $('name').value = s.name;
+    }
+
+    updateLabels();
+
+    render();
+
+    thumbs();
+}
+
+
+function updateLabels(){
+
+    $('xv').textContent = $('x').value;
+
+    $('yv').textContent = $('y').value;
+
+    $('sv').textContent =
+        $('scale').value+'%';
+}
+
+
+/* ===================================
+   SPRITE THUMBNAILS
+=================================== */
+
+function thumbs(){
+
+    let root = $('items');
+
+    root.replaceChildren();
+
+    sprites.forEach((s,i)=>{
+
+        let b = document.createElement(
+            'button'
+        );
+
+        b.className =
+
+            i===selected ?
+
+            'active' : '';
+
+        let c = canvas(128,128);
+
+        let ctx = c.getContext('2d');
+
+        ctx.scale(.25,.25);
+
+        draw(ctx,s);
+
+        b.append(
+
+            c,
+
+            document.createTextNode(
+                s.name
+            )
+        );
+
+        b.onclick = ()=>{
+
+            stop();
+
+            selected = i;
+
+            sync();
+        };
+
+        root.append(b);
+    });
+}
+
+
+/* ===================================
+   POSITION AND SCALE CONTROLS
+=================================== */
+
+for(let [id,key] of [
+
+    ['x','x'],
+
+    ['y','y'],
+
+    ['scale','s']
+
+]){
+
+    $(id).oninput = ()=>{
+
+        if(sprites[selected]){
+
+            sprites[selected][key] =
+                +$(id).value;
+        }
+
+        updateLabels();
+
+        render();
+    };
+}
+
+
+for(let id of ['x','y','scale']){
+
+    $(id).onchange = thumbs;
+}
+
+
+/* CHANGE FILENAME */
+
+$('name').onchange = ()=>{
+
+    if(sprites[selected]){
+
+        sprites[selected].name =
+            $('name').value;
+    }
+
+    thumbs();
+};
+
+
+/* UPDATE PREVIEW CONTROLS */
+
+for(let id of [
+
+    'guides',
+
+    'ghost',
+
+    'fx',
+
+    'fy',
+
+    'fs'
+
+]){
+
+    $(id).oninput = render;
+}
+
+
+/* ===================================
+   LOAD FACE REFERENCE
+=================================== */
+
+$('face').onchange = async e=>{
+
+    try{
+
+        face = e.target.files.length ?
+
+            await load(e.target.files[0]) :
+
+            null;
+
+        render();
+
+    }catch(e){
+
+        status(e.message);
+    }
+};
+
+
+/* ===================================
+   MANUAL ANCHOR PICKER
+=================================== */
+
+$('anchor').onclick = ()=>{
+
+    stop();
+
+    picking = true;
+
+    status(
+        'Tap the center of the upper lip on preview. Anchor will move to guide.'
+    );
+};
+
+
+$('preview').onclick = e=>{
+
+    let s = sprites[selected];
+
+    if(!picking || !s){
+
+        return;
+    }
+
+    let r = e.target.getBoundingClientRect();
+
+    let x =
+
+        (e.clientX-r.left)*N/r.width;
+
+    let y =
+
+        (e.clientY-r.top)*N/r.height;
+
+
+    if(face){
+
+        let k = +$('fs').value/100;
+
+        x =
+
+            (x-+$('fx').value)/k+AX;
+
+        y =
+
+            (y-+$('fy').value)/k+AY;
+    }
+
+    let k = baseScale*s.s/100;
+
+    s.ax +=
+
+        (x-AX-s.x)/k;
+
+    s.ay +=
+
+        (y-AY-s.y)/k;
+
+    s.x = 0;
+    s.y = 0;
+
+    picking = false;
+
+    sync();
+
+    status(
+        'Anchor set. Select next sprite.'
+    );
+};
+
+
+/* ===================================
+   RESET AND AUTO ALIGN
+=================================== */
+
+function reset(s){
+
+    s.ax = s.im.width/2;
+
+    s.ay = s.im.height*.12;
+
+    s.x = 0;
+
+    s.y = 0;
+
+    s.s = 100;
+}
+
+
+$('reset').onclick = ()=>{
+
+    if(sprites[selected]){
+
+        reset(sprites[selected]);
+    }
+
+    sync();
+};
+
+
+$('auto').onclick = ()=>{
+
+    sprites.forEach(reset);
+
+    sync();
+
+    status(
+        'Estimated anchors applied. Check manually.'
+    );
+};
+
+
+/* ===================================
+   ANIMATION PREVIEW
+=================================== */
+
+$('play').onclick = ()=>{
+
+    stop();
+
+    if(!sprites.length){
+
+        return;
+    }
+
+    timer = setInterval(()=>{
+
+        selected =
+
+            (selected+1)%sprites.length;
+
+        sync();
+
+    },1000/+$('speed').value);
+};
+
+
+$('stop').onclick = stop;
+
+
+/* ===================================
+   EXPORT ALL SPRITES AS ZIP
+=================================== */
+
+$('export').onclick = async ()=>{
+
+    stop();
+
+    if(!sprites.length){
+
+        return status(
+            'Import sprites first'
+        );
+    }
+
+    if(!window.JSZip){
+
+        return status(
+            'ZIP library unavailable. Check internet and reload.'
+        );
+    }
+
+    try{
+
+        let zip = new JSZip();
+
+        let used = new Set();
+
+        for(let s of sprites){
+
+            let c = canvas(N,N);
+
+            draw(
+                c.getContext('2d'),
+                s
+            );
+
+            let name =
+
+                s.name.replace(
+                    /[^a-zA-Z0-9_-]/g,
+                    '_'
+                ) || 'sprite';
+
+            let n = name;
+
+            let i = 2;
+
+            while(used.has(n)){
+
+                n = name+'_'+i++;
+            }
+
+            used.add(n);
+
+            let blob = await new Promise(
+
+                res => c.toBlob(
+                    res,
+                    'image/png'
+                )
+            );
+
+            zip.file(
+
+                n+'.png',
+
+                blob
+            );
+        }
+
+        let blob = await zip.generateAsync({
+
+            type:'blob'
+        });
+
+        let u = URL.createObjectURL(blob);
+
+        let a = document.createElement('a');
+
+        a.href = u;
+
+        a.download = 'my-story-sprites.zip';
+
+        a.click();
+
+        setTimeout(()=>{
+
+            URL.revokeObjectURL(u);
+
+        },10000);
+
+        status(
+
+            'ZIP ready: '+
+
+            sprites.length+
+
+            ' transparent PNGs, 512 × 512.'
+        );
+
+    }catch(e){
+
+        status(e.message);
+    }
+};
+
+
+/* INITIAL RENDER */
+
+render();
+
+</script>
+
+</body>
+</html>
+
