@@ -3,697 +3,799 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>My Story Sprite Studio V1.1</title>
+<title>My Story Sprite Studio V1.2</title>
 
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 
 <style>
-
 *{
-    box-sizing:border-box;
+ box-sizing:border-box;
 }
 
 :root{
-    color-scheme:dark;
+ color-scheme:dark;
 }
 
 body{
-    margin:0;
-    background:#10141e;
-    color:#f1f3fa;
-    font:14px system-ui,Arial,sans-serif;
+ margin:0;
+ background:#10141e;
+ color:#f1f3fa;
+ font:14px system-ui,Arial,sans-serif;
 }
 
 header{
-    background:#202638;
-    padding:17px;
-    border-bottom:1px solid #353c50;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:20;
+ padding:15px;
+ background:#202638;
+ border-bottom:1px solid #353c50;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
 header strong{
-    font-size:19px;
+ font-size:17px;
 }
 
 .version{
-    background:#353052;
-    color:#c2b5ff;
-    padding:5px 9px;
-    border-radius:6px;
-    font-size:11px;
+ color:#c9baff;
+ background:#40345e;
+ padding:5px 9px;
+ border-radius:6px;
+ font-size:11px;
 }
 
 main{
-    max-width:1000px;
-    margin:auto;
-    padding:10px;
-    display:grid;
-    gap:12px;
+ max-width:1000px;
+ margin:auto;
+ padding:10px;
+ display:grid;
+ gap:12px;
 }
 
 section{
-    background:#202638;
-    border:1px solid #30374a;
-    padding:14px;
-    border-radius:12px;
+ background:#202638;
+ border:1px solid #343b50;
+ border-radius:12px;
+ padding:14px;
 }
 
 h3{
-    margin:0 0 14px;
-    font-size:16px;
+ font-size:16px;
+ margin:0 0 15px;
 }
 
 button,input,select{
-    font:inherit;
+ font:inherit;
 }
 
 button{
-    border:0;
-    background:#7860e8;
-    color:white;
-    padding:11px 14px;
-    border-radius:8px;
-    cursor:pointer;
-    margin:3px 1px;
-}
-
-button:active{
-    opacity:.7;
+ background:#7860e8;
+ color:white;
+ border:0;
+ padding:11px 13px;
+ border-radius:8px;
+ cursor:pointer;
+ margin:3px 0;
 }
 
 button:disabled{
-    opacity:.4;
-    cursor:not-allowed;
+ opacity:.4;
 }
 
-.primary{
-    background:#7860e8;
-    font-weight:bold;
-}
-
-.green{
-    background:#168b60;
+button:active{
+ opacity:.7;
 }
 
 .secondary{
-    background:#394257;
+ background:#394257;
+}
+
+.green{
+ background:#168b60;
 }
 
 .danger{
-    background:#a83d50;
+ background:#a83d50;
 }
 
 .full{
-    width:100%;
+ width:100%;
 }
 
 label{
-    display:block;
-    margin:12px 0;
+ display:block;
+ margin:12px 0;
 }
 
 input[type=file]{
-    max-width:100%;
-    margin-top:6px;
-}
-
-input[type=number]{
-    width:72px;
-    padding:7px;
-}
-
-input[type=text]{
-    width:100%;
-    padding:9px;
+ display:block;
+ max-width:100%;
+ margin-top:8px;
 }
 
 input[type=number],
 input[type=text],
 select{
-    background:#141925;
-    color:white;
-    border:1px solid #424a60;
-    border-radius:6px;
+ background:#141925;
+ color:white;
+ border:1px solid #424a60;
+ padding:9px;
+ border-radius:7px;
+}
+
+input[type=number]{
+ width:75px;
+}
+
+input[type=text],
+select{
+ width:100%;
 }
 
 input[type=range]{
-    width:100%;
-    accent-color:#9b86ff;
+ width:100%;
+ accent-color:#a18aff;
 }
 
 input[type=checkbox]{
-    accent-color:#9b86ff;
-}
-
-small{
-    color:#aeb6ca;
-    line-height:1.5;
-}
-
-canvas{
-    max-width:100%;
-    height:auto;
-    background:
-    repeating-conic-gradient(
-        #353b49 0% 25%,
-        #454b59 0% 50%
-    ) 0 0/24px 24px;
-}
-
-#preview{
-    display:block;
-    margin:auto;
-    width:min(100%,512px);
-    touch-action:manipulation;
-}
-
-#sheetPreview{
-    display:block;
-    width:100%;
-    max-height:340px;
-    object-fit:contain;
-}
-
-#sheetBox{
-    display:none;
-    margin:12px 0;
-}
-
-#items{
-    display:grid;
-    grid-template-columns:
-    repeat(auto-fill,minmax(82px,1fr));
-    gap:8px;
-}
-
-#items button{
-    margin:0;
-    padding:5px;
-    background:#30384a;
-    overflow:hidden;
-    border:2px solid transparent;
-}
-
-#items button.active{
-    border-color:#b3a0ff;
-    background:#403759;
-}
-
-#items canvas{
-    width:100%;
-    display:block;
-    border-radius:4px;
-}
-
-.itemName{
-    font-size:11px;
-    display:block;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    margin-top:5px;
+ accent-color:#a18aff;
 }
 
 .row{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ align-items:center;
 }
 
 .between{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
 }
 
 .status{
-    background:#141925;
-    padding:12px;
-    border-radius:8px;
-    margin-top:12px;
-    color:#cbd3e8;
-    line-height:1.5;
-    overflow-wrap:anywhere;
+ padding:12px;
+ background:#141925;
+ color:#cbd3e8;
+ border-radius:8px;
+ margin-top:12px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
 }
 
-.info{
-    color:#aeb6ca;
-    font-size:12px;
-}
-
-hr{
-    border:0;
-    border-top:1px solid #3b4357;
-    margin:15px 0;
+small{
+ color:#aeb6ca;
+ line-height:1.5;
 }
 
 .value{
-    color:#c2b4ff;
-    font-weight:bold;
+ color:#c2b4ff;
 }
 
-#anchorButton.active{
-    background:#c24556;
+canvas{
+ max-width:100%;
+ height:auto;
+ background:
+ repeating-conic-gradient(
+ #343b49 0% 25%,
+ #454c59 0% 50%
+ ) 0 0/24px 24px;
 }
 
-#counter{
-    color:#c2b4ff;
-    font-size:12px;
+#preview{
+ display:block;
+ margin:auto;
+ width:min(100%,512px);
+ touch-action:manipulation;
+}
+
+#sheetPreview{
+ display:block;
+ width:100%;
+ margin:12px 0;
+}
+
+#sheetBox{
+ display:none;
+}
+
+#items{
+ display:grid;
+ grid-template-columns:
+ repeat(auto-fill,minmax(90px,1fr));
+ gap:8px;
+}
+
+#items button{
+ background:#30384a;
+ border:2px solid transparent;
+ padding:5px;
+ overflow:hidden;
+ margin:0;
+}
+
+#items button.active{
+ border-color:#b3a0ff;
+ background:#403759;
+}
+
+#items canvas{
+ display:block;
+ width:100%;
+ border-radius:4px;
+}
+
+.itemName{
+ display:block;
+ font-size:11px;
+ margin-top:5px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+hr{
+ border:0;
+ border-top:1px solid #41495d;
+ margin:15px 0;
 }
 
 details{
-    background:#181e2c;
-    padding:10px;
-    border-radius:8px;
-    margin:10px 0;
+ padding:10px;
+ background:#181e2c;
+ border-radius:8px;
+ margin:10px 0;
 }
 
 summary{
-    cursor:pointer;
+ cursor:pointer;
 }
 
+#pick.active{
+ background:#b83f53;
+}
+
+.warning{
+ color:#ffd07a;
+}
+
+#counter{
+ color:#c2b4ff;
+ font-size:12px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <strong>My Story · Sprite Studio</strong>
-    <span class="version">V1.1</span>
+ <strong>My Story · Sprite Studio</strong>
+ <span class="version">V1.2 SMART</span>
 </header>
 
 <main>
 
-<!-- IMPORT -->
+<!-- IMPORT SECTION -->
 
 <section>
 
-<h3>1. Import assets</h3>
+<h3>1. Smart Import</h3>
 
 <label>
-    Upload Sprite Sheet
+ Asset Type
 
-    <input id="sheet"
-           type="file"
-           accept="image/*">
+ <select id="mode">
+  <option value="mouth">
+   Mouth - Single
+  </option>
+
+  <option value="eyebrows">
+   Eyebrows - Pair
+  </option>
+
+  <option value="eyes">
+   Eyes - Pair
+  </option>
+ </select>
+</label>
+
+<label>
+ Pose Set
+
+ <select id="preset">
+  <option value="auto">
+   Automatic Suggestions
+  </option>
+
+  <option value="lip12">
+   Lip Sync - 12 Poses
+  </option>
+
+  <option value="emotion6">
+   Expressions - 6 Poses
+  </option>
+
+  <option value="emotion10">
+   Expressions - 10 Poses
+  </option>
+
+  <option value="custom">
+   Custom Numbered Names
+  </option>
+ </select>
+</label>
+
+<label>
+ Upload Sprite Sheet
+
+ <input id="sheet"
+ type="file"
+ accept="image/*">
 </label>
 
 <div id="sheetBox">
+ <canvas id="sheetPreview"></canvas>
 
-    <canvas id="sheetPreview"></canvas>
-
-    <small>
-        Green boxes show detected objects.
-    </small>
-
+ <small>
+ Green boxes show complete detected sprites.
+ </small>
 </div>
-
-<button id="detect"
-        class="primary full">
-
-    Auto Detect Sprites
-
-</button>
 
 <div class="row">
 
-    <label>
-        Expected sprites
+<label>
+ Expected output sprites
 
-        <input id="expected"
-               type="number"
-               min="1"
-               max="100"
-               value="12">
-    </label>
+ <input id="expected"
+ type="number"
+ min="1"
+ max="100"
+ value="12">
+</label>
 
-    <label>
-        <input id="limitCount"
-               type="checkbox"
-               checked>
+<label>
+ <input id="limit"
+ type="checkbox"
+ checked>
 
-        Use expected count
-    </label>
+ Use expected count
+</label>
 
 </div>
 
-<small>
+<label>
+ <input id="autoImport"
+ type="checkbox"
+ checked>
 
-    Auto Detect uses transparent pixels
-    to find complete objects without
-    cutting them into equal cells.
+ Automatically detect after upload
+</label>
 
-</small>
+<button id="detect"
+ class="green full">
+
+ Smart Auto Detect
+
+</button>
+
+<small id="modeInfo"></small>
 
 <details>
 
-<summary>Detection settings</summary>
+<summary>Advanced Detection Settings</summary>
 
 <label>
-    Alpha threshold
+ Alpha threshold
 
-    <input id="threshold"
-           type="range"
-           min="1"
-           max="150"
-           value="20">
+ <span id="thresholdValue">20</span>
 
-    <span id="thresholdValue">20</span>
+ <input id="threshold"
+ type="range"
+ min="1"
+ max="200"
+ value="20">
 </label>
 
 <label>
-    Minimum object area (pixels)
+ Minimum object area
 
-    <input id="minArea"
-           type="number"
-           min="1"
-           value="150">
+ <input id="minArea"
+ type="number"
+ value="150"
+ min="1">
 </label>
 
 <label>
-    Minimum width
+ Minimum object width
 
-    <input id="minWidth"
-           type="number"
-           min="1"
-           value="25">
+ <input id="minWidth"
+ type="number"
+ value="25"
+ min="1">
 </label>
 
 <label>
-    Minimum height
+ Minimum object height
 
-    <input id="minHeight"
-           type="number"
-           min="1"
-           value="25">
+ <input id="minHeight"
+ type="number"
+ value="15"
+ min="1">
+</label>
+
+<label>
+ <input id="clean"
+ type="checkbox"
+ checked>
+
+ Remove small detached objects
 </label>
 
 </details>
 
 <hr>
 
-<h3>Grid slicing (alternative)</h3>
+<h3>Grid Slicing - Alternative</h3>
 
 <div class="row">
 
 <label>
-    Rows
+ Rows
 
-    <input id="rows"
-           type="number"
-           min="1"
-           max="30"
-           value="3">
+ <input id="rows"
+ type="number"
+ value="3"
+ min="1"
+ max="30">
 </label>
 
 <label>
-    Columns
+ Columns
 
-    <input id="cols"
-           type="number"
-           min="1"
-           max="30"
-           value="4">
+ <input id="cols"
+ type="number"
+ value="4"
+ min="1"
+ max="30">
 </label>
 
 </div>
 
-<button id="slice"
-        class="secondary">
+<button id="grid"
+ class="secondary">
 
-    Slice Grid
+ Slice Grid
 
 </button>
 
 <hr>
 
 <label>
-    Or import individual PNG files
+ Import individual PNGs
 
-    <input id="files"
-           type="file"
-           accept="image/*"
-           multiple>
+ <input id="files"
+ type="file"
+ multiple
+ accept="image/*">
 </label>
 
-<label>
+<div id="status"
+ class="status">
 
-    <input id="clean"
-           type="checkbox"
-           checked>
-
-    Remove detached labels and objects
-
-</label>
-
-<div id="status" class="status">
-
-    Choose a transparent sprite sheet
-    or individual PNG files.
+ Select an asset type and upload a sprite sheet.
 
 </div>
 
 </section>
 
-<!-- ALIGNMENT -->
+<!-- SMART ALIGNMENT -->
 
 <section>
 
 <div class="between">
 
-    <h3>2. Align sprites</h3>
+<h3>2. Smart Alignment</h3>
 
-    <span id="counter">0 sprites</span>
+<span id="counter">0 sprites</span>
 
 </div>
 
 <canvas id="preview"
-        width="512"
-        height="512">
+ width="512"
+ height="512">
 </canvas>
 
 <div class="row">
 
-    <button id="previous"
-            class="secondary">
-        Previous
-    </button>
+<button id="prev"
+ class="secondary">
+ Previous
+</button>
 
-    <button id="next"
-            class="secondary">
-        Next
-    </button>
+<button id="next"
+ class="secondary">
+ Next
+</button>
 
-    <button id="anchorButton">
-        Pick Anchor
-    </button>
+<button id="pick">
+ Pick Anchor
+</button>
 
 </div>
 
 <label>
 
-    <input id="guides"
-           type="checkbox"
-           checked>
+<input id="guides"
+ type="checkbox"
+ checked>
 
-    Show anchor (256, 190)
-
-</label>
-
-<label>
-
-    <input id="ghost"
-           type="checkbox">
-
-    Overlay first sprite as reference
+ Show Anchor Guides
 
 </label>
 
 <label>
 
-    Reference opacity
+<input id="ghost"
+ type="checkbox">
 
-    <input id="opacity"
-           type="range"
-           min="5"
-           max="80"
-           value="30">
+ Overlay First Sprite
 
 </label>
+
+<label>
+ Reference opacity
+
+ <input id="opacity"
+ type="range"
+ min="5"
+ max="80"
+ value="30">
+</label>
+
+<label>
+ Alignment Method
+
+ <select id="alignment">
+
+ <option value="smart">
+ Smart Facial Anchor
+ </option>
+
+ <option value="center">
+ Center Alignment
+ </option>
+
+ <option value="top">
+ Top Center
+ </option>
+
+ <option value="bottom">
+ Bottom Center
+ </option>
+
+ </select>
+</label>
+
+<label>
+
+<input id="matchSpacing"
+ type="checkbox"
+ checked>
+
+ Match pair spacing to first sprite
+
+</label>
+
+<small>
+ Pair spacing applies to eyes and eyebrows.
+ Individual shapes are preserved.
+ </small>
+
+<button id="smartAlign"
+ class="green full">
+
+ Smart Auto Align All
+
+</button>
 
 <hr>
 
+<details>
+
+<summary>Manual Adjustment - Optional</summary>
+
 <div class="between">
-
-    <span>X offset</span>
-
-    <span id="xv" class="value">0</span>
-
+ <span>X offset</span>
+ <span id="xv" class="value">0</span>
 </div>
 
 <input id="x"
-       type="range"
-       min="-256"
-       max="256"
-       value="0">
+ type="range"
+ min="-256"
+ max="256"
+ value="0">
 
 <div class="between">
-
-    <span>Y offset</span>
-
-    <span id="yv" class="value">0</span>
-
+ <span>Y offset</span>
+ <span id="yv" class="value">0</span>
 </div>
 
 <input id="y"
-       type="range"
-       min="-256"
-       max="256"
-       value="0">
+ type="range"
+ min="-256"
+ max="256"
+ value="0">
 
 <div class="between">
-
-    <span>Scale</span>
-
-    <span id="sv" class="value">100%</span>
-
+ <span>Scale</span>
+ <span id="sv" class="value">100%</span>
 </div>
 
 <input id="scale"
-       type="range"
-       min="10"
-       max="200"
-       value="100">
+ type="range"
+ min="10"
+ max="200"
+ value="100">
 
 <div class="between">
-
-    <span>Rotation</span>
-
-    <span id="rv" class="value">0°</span>
-
+ <span>Rotation</span>
+ <span id="rv" class="value">0°</span>
 </div>
 
 <input id="rotation"
-       type="range"
-       min="-45"
-       max="45"
-       value="0">
+ type="range"
+ min="-45"
+ max="45"
+ value="0">
+
+<button id="reset"
+ class="secondary">
+
+ Reset Selected
+
+</button>
+
+</details>
+
+</section>
+
+<!-- NAMING -->
+
+<section>
+
+<h3>3. Pose Names</h3>
 
 <label>
+ Suggested Expression
 
-    Filename
+ <select id="expression">
 
-    <input id="name"
-           type="text">
+ <option value="neutral">Neutral</option>
+ <option value="angry">Angry</option>
+ <option value="surprised">Surprised</option>
+ <option value="laughing">Laughing</option>
+ <option value="sad">Sad</option>
+ <option value="scared">Scared</option>
+ <option value="crying">Crying</option>
+ <option value="happy">Happy</option>
+ <option value="worried">Worried</option>
+ <option value="confused">Confused</option>
+ <option value="serious">Serious</option>
+ <option value="disgusted">Disgusted</option>
+ <option value="sleepy">Sleepy</option>
+ <option value="blink">Blink</option>
+ <option value="closed">Closed</option>
+ <option value="half_closed">Half Closed</option>
+ <option value="wide_open">Wide Open</option>
+ <option value="aa">A / AA</option>
+ <option value="e">E</option>
+ <option value="i">I</option>
+ <option value="o">O</option>
+ <option value="oo">U / OO</option>
+ <option value="mbp">M / B / P</option>
+ <option value="fv">F / V</option>
+ <option value="l">L</option>
+ <option value="sz">S / Z</option>
+ <option value="td">T / D</option>
+ <option value="smile">Smile</option>
+ <option value="custom">Custom</option>
 
+ </select>
 </label>
 
-<div class="row">
+<label>
+ Filename
 
-    <button id="reset"
-            class="secondary">
+ <input id="name"
+ type="text">
+</label>
 
-        Reset Selected
+<button id="autoName"
+ class="green full">
 
-    </button>
+ Auto Name All Poses
 
-    <button id="auto">
+</button>
 
-        Auto Align All
+<div id="nameStatus"
+ class="status">
 
-    </button>
-
-    <button id="remove"
-            class="danger">
-
-        Delete Selected
-
-    </button>
+ Names are suggestions. Verify expressions before export.
 
 </div>
 
 </section>
 
-<!-- FACE REFERENCE -->
+<!-- FACE PREVIEW -->
 
 <section>
 
-<h3>3. Face reference</h3>
+<h3>4. Face Preview</h3>
 
 <label>
+ Upload character face
 
-    Upload character face
-
-    <input id="face"
-           type="file"
-           accept="image/*">
-
+ <input id="face"
+ type="file"
+ accept="image/*">
 </label>
 
 <label>
 
-    <input id="showFace"
-           type="checkbox"
-           checked>
+<input id="showFace"
+ type="checkbox"
+ checked>
 
-    Show face reference
-
-</label>
-
-<label>
-
-    Face mouth X
-
-    <input id="fx"
-           type="range"
-           min="0"
-           max="512"
-           value="256">
+ Show Face Reference
 
 </label>
 
 <label>
+ Asset Position X
 
-    Face mouth Y
-
-    <input id="fy"
-           type="range"
-           min="0"
-           max="512"
-           value="350">
-
+ <input id="fx"
+ type="range"
+ min="0"
+ max="512"
+ value="256">
 </label>
 
 <label>
+ Asset Position Y
 
-    Face mouth scale
+ <input id="fy"
+ type="range"
+ min="0"
+ max="512"
+ value="350">
+</label>
 
-    <input id="fs"
-           type="range"
-           min="5"
-           max="150"
-           value="40">
+<label>
+ Asset Size on Face
 
+ <input id="fs"
+ type="range"
+ min="5"
+ max="200"
+ value="50">
 </label>
 
 <button id="clearFace"
-        class="secondary">
+ class="secondary">
 
-    Remove Face Reference
+ Remove Face Reference
 
 </button>
 
 <small>
-
-    The face is used for preview only.
-    It will not appear in exported PNGs.
-
-</small>
+ Face reference is for preview only.
+ It is not included in exported PNGs.
+ </small>
 
 </section>
 
@@ -701,33 +803,33 @@ summary{
 
 <section>
 
-<h3>4. Animation preview</h3>
+<h3>5. Animation Preview</h3>
+
+<div class="row">
 
 <button id="play"
-        class="green">
-
-    Play Poses
-
+ class="green">
+ Play Poses
 </button>
 
 <button id="stop"
-        class="secondary">
-
-    Stop
-
+ class="secondary">
+ Stop
 </button>
+
+</div>
 
 <label>
 
-    Preview speed
+ Preview speed
 
-    <span id="speedValue">6 FPS</span>
+ <span id="speedValue">4 FPS</span>
 
-    <input id="speed"
-           type="range"
-           min="1"
-           max="20"
-           value="6">
+ <input id="speed"
+ type="range"
+ min="1"
+ max="20"
+ value="4">
 
 </label>
 
@@ -737,38 +839,45 @@ summary{
 
 <section>
 
-<h3>5. Sprites</h3>
+<h3>6. Detected Sprites</h3>
 
 <div id="items"></div>
 
 <hr>
 
-<button id="rename"
-        class="secondary">
+<button id="delete"
+ class="danger">
 
-    Name 12 Lip Sync Poses
+ Delete Selected
 
 </button>
 
-<button id="export"
-        class="green full">
+</section>
 
-    Export All PNGs (ZIP)
+<!-- EXPORT -->
+
+<section>
+
+<h3>7. Export Assets</h3>
+
+<button id="export"
+ class="green full">
+
+ Export All PNGs - ZIP
 
 </button>
 
 <button id="exportOne"
-        class="secondary full">
+ class="secondary full">
 
-    Download Selected PNG
+ Download Selected PNG
 
 </button>
 
 <div id="exportStatus"
-     class="status">
+ class="status">
 
-    Output: transparent PNG,
-    512 × 512 pixels.
+ Output: 512 × 512 transparent PNGs.
 
 </div>
 
@@ -780,16 +889,17 @@ summary{
 
 "use strict";
 
-/* =====================================
-   MY STORY SPRITE STUDIO V1.1
-===================================== */
+/* ===============================
+   GLOBAL VARIABLES
+================================ */
 
 const $ = id =>
-    document.getElementById(id);
+ document.getElementById(id);
 
 const N = 512;
 
 const AX = 256;
+
 const AY = 190;
 
 let sprites = [];
@@ -800,2584 +910,2950 @@ let sheet = null;
 
 let face = null;
 
+let boxes = [];
+
 let timer = null;
 
 let picking = false;
 
 let baseScale = 1;
 
-let detectedBoxes = [];
+let busy = false;
 
 
-/* =====================================
-   CANVAS UTILITIES
-===================================== */
+/* ===============================
+   POSE PRESETS
+================================ */
 
-function makeCanvas(w,h){
+const LIP12 = [
 
-    const c =
-        document.createElement("canvas");
+ "neutral",
+ "aa",
+ "e",
+ "i",
+ "o",
+ "oo",
+ "mbp",
+ "fv",
+ "l",
+ "sz",
+ "td",
+ "smile"
 
-    c.width = Math.max(1,w);
-    c.height = Math.max(1,h);
+];
 
-    return c;
+const EMOTION6 = [
+
+ "angry",
+ "surprised",
+ "sad",
+ "scared",
+ "crying",
+ "laughing"
+
+];
+
+const EMOTION10 = [
+
+ "neutral",
+ "angry",
+ "happy",
+ "surprised",
+ "sad",
+ "scared",
+ "laughing",
+ "worried",
+ "crying",
+ "confused"
+
+];
+
+
+/* ===============================
+   UTILITIES
+================================ */
+
+function mode(){
+
+ return $("mode").value;
 }
 
+function isPair(){
 
-function imageCanvas(im){
-
-    const c = makeCanvas(
-        im.naturalWidth || im.width,
-        im.naturalHeight || im.height
-    );
-
-    c.getContext("2d").drawImage(
-        im,0,0
-    );
-
-    return c;
+ return mode() !== "mouth";
 }
 
+function prefix(){
 
-function loadImage(file){
-
-    return new Promise((resolve,reject)=>{
-
-        if(!file){
-
-            reject(
-                new Error("No image selected")
-            );
-
-            return;
-        }
-
-        const url =
-            URL.createObjectURL(file);
-
-        const im = new Image();
-
-        im.onload = ()=>{
-
-            URL.revokeObjectURL(url);
-
-            resolve(im);
-        };
-
-        im.onerror = ()=>{
-
-            URL.revokeObjectURL(url);
-
-            reject(
-                new Error("Cannot load image")
-            );
-        };
-
-        im.src = url;
-    });
+ return mode();
 }
-
-
-function status(message){
-
-    $("status").textContent = message;
-}
-
-
-function exportStatus(message){
-
-    $("exportStatus").textContent =
-        message;
-}
-
-
-function stop(){
-
-    clearInterval(timer);
-
-    timer = null;
-}
-
 
 function clamp(v,min,max){
 
-    return Math.max(
-        min,
-        Math.min(max,v)
-    );
+ return Math.max(min,Math.min(max,v));
 }
 
+function status(message){
 
-/* =====================================
-   CONNECTED COMPONENT DETECTION
-
-   Uses 8-connected alpha pixels.
-   Detects objects across the whole sheet.
-===================================== */
-
-function findComponents(c,threshold){
-
-    const w = c.width;
-    const h = c.height;
-
-    const ctx = c.getContext(
-        "2d",
-        {willReadFrequently:true}
-    );
-
-    const image = ctx.getImageData(
-        0,0,w,h
-    );
-
-    const pixels = image.data;
-
-    const size = w*h;
-
-    const labels =
-        new Int32Array(size);
-
-    const queue =
-        new Int32Array(size);
-
-    const components = [];
-
-    let currentLabel = 0;
-
-    for(let i=0;i<size;i++){
-
-        if(
-            labels[i]!==0 ||
-            pixels[i*4+3]<threshold
-        ){
-
-            continue;
-        }
-
-        currentLabel++;
-
-        let head = 0;
-        let tail = 1;
-
-        queue[0] = i;
-
-        labels[i] = currentLabel;
-
-        let minX = w;
-        let minY = h;
-
-        let maxX = -1;
-        let maxY = -1;
-
-        let area = 0;
-
-        while(head<tail){
-
-            const p = queue[head++];
-
-            const x = p%w;
-
-            const y = Math.floor(p/w);
-
-            area++;
-
-            if(x<minX) minX=x;
-            if(x>maxX) maxX=x;
-
-            if(y<minY) minY=y;
-            if(y>maxY) maxY=y;
-
-            for(let dy=-1;dy<=1;dy++){
-
-                const ny = y+dy;
-
-                if(ny<0 || ny>=h){
-
-                    continue;
-                }
-
-                for(let dx=-1;dx<=1;dx++){
-
-                    if(dx===0 && dy===0){
-
-                        continue;
-                    }
-
-                    const nx = x+dx;
-
-                    if(nx<0 || nx>=w){
-
-                        continue;
-                    }
-
-                    const n = ny*w+nx;
-
-                    if(
-                        labels[n]===0 &&
-                        pixels[n*4+3]>=threshold
-                    ){
-
-                        labels[n] =
-                            currentLabel;
-
-                        queue[tail++] = n;
-                    }
-                }
-            }
-        }
-
-        components.push({
-
-            id:currentLabel,
-
-            x:minX,
-
-            y:minY,
-
-            w:maxX-minX+1,
-
-            h:maxY-minY+1,
-
-            area:area,
-
-            cx:(minX+maxX)/2,
-
-            cy:(minY+maxY)/2
-        });
-    }
-
-    return {
-
-        components,
-
-        labels,
-
-        image,
-
-        width:w,
-
-        height:h
-    };
+ $("status").textContent = message;
 }
 
+function exportStatus(message){
 
-/* =====================================
-   EXTRACT COMPLETE OBJECT
-
-   Copies the selected connected object
-   and nearby antialiased edge pixels.
-===================================== */
-
-function extractComponent(result,comp){
-
-    const sw = result.width;
-    const sh = result.height;
-
-    const pad = 2;
-
-    const x0 = Math.max(
-        0,comp.x-pad
-    );
-
-    const y0 = Math.max(
-        0,comp.y-pad
-    );
-
-    const x1 = Math.min(
-        sw,comp.x+comp.w+pad
-    );
-
-    const y1 = Math.min(
-        sh,comp.y+comp.h+pad
-    );
-
-    const w = x1-x0;
-    const h = y1-y0;
-
-    const out = makeCanvas(w,h);
-
-    const ctx = out.getContext("2d");
-
-    const dest = ctx.createImageData(
-        w,h
-    );
-
-    const src = result.image.data;
-
-    const labels = result.labels;
-
-    for(let y=0;y<h;y++){
-
-        for(let x=0;x<w;x++){
-
-            const sx = x+x0;
-            const sy = y+y0;
-
-            const p = sy*sw+sx;
-
-            let keep =
-                labels[p]===comp.id;
-
-            /*
-              Preserve low-alpha edge pixels
-              next to the detected object.
-            */
-
-            if(
-                !keep &&
-                labels[p]===0 &&
-                src[p*4+3]>0
-            ){
-
-                for(
-                    let dy=-1;
-                    dy<=1 && !keep;
-                    dy++
-                ){
-
-                    for(let dx=-1;dx<=1;dx++){
-
-                        const nx = sx+dx;
-                        const ny = sy+dy;
-
-                        if(
-                            nx<0 ||
-                            nx>=sw ||
-                            ny<0 ||
-                            ny>=sh
-                        ){
-
-                            continue;
-                        }
-
-                        if(
-                            labels[ny*sw+nx]
-                            ===comp.id
-                        ){
-
-                            keep = true;
-
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if(!keep) continue;
-
-            const a = p*4;
-
-            const b = (y*w+x)*4;
-
-            dest.data[b] = src[a];
-
-            dest.data[b+1] = src[a+1];
-
-            dest.data[b+2] = src[a+2];
-
-            dest.data[b+3] = src[a+3];
-        }
-    }
-
-    ctx.putImageData(dest,0,0);
-
-    return trimCanvas(out);
+ $("exportStatus").textContent = message;
 }
 
+function makeCanvas(w,h){
 
-/* =====================================
-   TRIM TRANSPARENT SPACE
-===================================== */
+ const c = document.createElement("canvas");
 
-function trimCanvas(c){
+ c.width = Math.max(1,Math.round(w));
 
-    const w = c.width;
-    const h = c.height;
+ c.height = Math.max(1,Math.round(h));
 
-    const ctx = c.getContext(
-        "2d",
-        {willReadFrequently:true}
-    );
-
-    const p = ctx.getImageData(
-        0,0,w,h
-    ).data;
-
-    let l = w;
-    let t = h;
-
-    let r = -1;
-    let b = -1;
-
-    for(let y=0;y<h;y++){
-
-        for(let x=0;x<w;x++){
-
-            if(
-                p[(y*w+x)*4+3]>0
-            ){
-
-                if(x<l) l=x;
-                if(x>r) r=x;
-
-                if(y<t) t=y;
-                if(y>b) b=y;
-            }
-        }
-    }
-
-    if(r<l || b<t){
-
-        return null;
-    }
-
-    const out = makeCanvas(
-        r-l+1,
-        b-t+1
-    );
-
-    out.getContext("2d").drawImage(
-
-        c,
-
-        l,t,
-
-        out.width,
-        out.height,
-
-        0,0,
-
-        out.width,
-        out.height
-    );
-
-    return out;
+ return c;
 }
 
+function imageCanvas(im){
 
-/* =====================================
-   CLEAN SINGLE IMAGE
-===================================== */
+ const c = makeCanvas(
 
-function cleanSingle(c){
+ im.naturalWidth || im.width,
 
-    if(!$("clean").checked){
+ im.naturalHeight || im.height
 
-        return trimCanvas(c);
-    }
+ );
 
-    const threshold =
-        Number($("threshold").value);
+ c.getContext("2d").drawImage(im,0,0);
 
-    const result =
-        findComponents(c,threshold);
-
-    if(!result.components.length){
-
-        return null;
-    }
-
-    result.components.sort(
-        (a,b)=>b.area-a.area
-    );
-
-    return extractComponent(
-
-        result,
-
-        result.components[0]
-    );
+ return c;
 }
 
+function loadImage(file){
 
-/* =====================================
-   SORT OBJECTS LEFT TO RIGHT
-   AND TOP TO BOTTOM
-===================================== */
+ return new Promise((resolve,reject)=>{
 
-function sortReadingOrder(objects){
+  const url = URL.createObjectURL(file);
 
-    if(!objects.length){
+  const im = new Image();
 
-        return [];
-    }
+  im.onload = ()=>{
 
-    const heights = objects
-        .map(o=>o.h)
-        .sort((a,b)=>a-b);
+   URL.revokeObjectURL(url);
 
-    const medianHeight = heights[
-        Math.floor(heights.length/2)
-    ];
+   resolve(im);
+  };
 
-    const tolerance =
-        medianHeight*.55;
+  im.onerror = ()=>{
 
-    const sorted = [...objects].sort(
-        (a,b)=>a.cy-b.cy
-    );
+   URL.revokeObjectURL(url);
 
-    const rows = [];
+   reject(new Error("Unable to load image"));
+  };
 
-    for(const o of sorted){
+  im.src = url;
 
-        let best = null;
-
-        let bestDistance = Infinity;
-
-        for(const row of rows){
-
-            const distance =
-                Math.abs(o.cy-row.cy);
-
-            if(
-                distance<=tolerance &&
-                distance<bestDistance
-            ){
-
-                best = row;
-
-                bestDistance = distance;
-            }
-        }
-
-        if(best){
-
-            best.items.push(o);
-
-            best.cy =
-                best.items.reduce(
-                    (sum,item)=>sum+item.cy,
-                    0
-                )/best.items.length;
-
-        }else{
-
-            rows.push({
-
-                cy:o.cy,
-
-                items:[o]
-            });
-        }
-    }
-
-    rows.sort(
-        (a,b)=>a.cy-b.cy
-    );
-
-    return rows.flatMap(row=>
-
-        row.items.sort(
-            (a,b)=>a.cx-b.cx
-        )
-    );
+ });
 }
 
+function stop(){
 
-/* =====================================
-   ESTIMATE UPPER LIP ANCHOR
+ clearInterval(timer);
 
-   Searches the upper contour near
-   the horizontal center of the object.
-===================================== */
-
-function estimateAnchor(c){
-
-    const w = c.width;
-    const h = c.height;
-
-    const ctx = c.getContext(
-        "2d",
-        {willReadFrequently:true}
-    );
-
-    const p = ctx.getImageData(
-        0,0,w,h
-    ).data;
-
-    const center = Math.floor(w/2);
-
-    const radius = Math.max(
-        1,
-        Math.round(w*.035)
-    );
-
-    const tops = [];
-
-    for(
-        let x=Math.max(0,center-radius);
-        x<=Math.min(w-1,center+radius);
-        x++
-    ){
-
-        for(let y=0;y<h;y++){
-
-            if(
-                p[(y*w+x)*4+3]>=100
-            ){
-
-                tops.push(y);
-
-                break;
-            }
-        }
-    }
-
-    let anchorY = h*.12;
-
-    if(tops.length){
-
-        tops.sort((a,b)=>a-b);
-
-        anchorY = tops[
-            Math.floor(tops.length/2)
-        ];
-    }
-
-    return {
-
-        x:w/2,
-
-        y:anchorY
-    };
+ timer = null;
 }
 
+function stopPicking(){
 
-/* =====================================
-   CREATE SPRITE
-===================================== */
+ picking = false;
 
-function addSprite(c,name){
+ $("pick").classList.remove("active");
 
-    if(!c) return;
-
-    const anchor = estimateAnchor(c);
-
-    sprites.push({
-
-        im:c,
-
-        name:name,
-
-        ax:anchor.x,
-
-        ay:anchor.y,
-
-        x:0,
-
-        y:0,
-
-        s:100,
-
-        r:0
-    });
+ $("pick").textContent = "Pick Anchor";
 }
-
-
-/* =====================================
-   FINISH IMPORT
-
-   Uses a common scale for all objects.
-===================================== */
-
-function finishImport(){
-
-    if(!sprites.length){
-
-        baseScale = 1;
-
-        selected = 0;
-
-        sync();
-
-        status(
-            "No sprites detected. Check transparency and detection settings."
-        );
-
-        return;
-    }
-
-    let maxLeft = 1;
-    let maxRight = 1;
-
-    let maxTop = 1;
-    let maxBottom = 1;
-
-    for(const s of sprites){
-
-        maxLeft = Math.max(
-            maxLeft,s.ax
-        );
-
-        maxRight = Math.max(
-            maxRight,s.im.width-s.ax
-        );
-
-        maxTop = Math.max(
-            maxTop,s.ay
-        );
-
-        maxBottom = Math.max(
-            maxBottom,s.im.height-s.ay
-        );
-    }
-
-    baseScale = Math.min(
-
-        1,
-
-        190/maxLeft,
-
-        190/maxRight,
-
-        (AY-16)/maxTop,
-
-        (N-AY-16)/maxBottom
-    );
-
-    selected = 0;
-
-    sync();
-
-    status(
-
-        sprites.length +
-
-        " sprites imported. " +
-
-        "Check every crop and anchor before exporting."
-    );
-}
-
-
-/* =====================================
-   RESET PROJECT
-===================================== */
 
 function resetProject(){
 
-    stop();
+ stop();
 
-    sprites = [];
+ stopPicking();
 
-    selected = 0;
+ sprites = [];
 
-    picking = false;
+ selected = 0;
 
-    $("anchorButton")
-        .classList.remove("active");
+ baseScale = 1;
 }
 
 
-/* =====================================
-   SPRITE SHEET PREVIEW
-===================================== */
+/* ===============================
+   ASSET MODE SETTINGS
+================================ */
+
+function updateMode(){
+
+ const m = mode();
+
+ if(m === "mouth"){
+
+  $("expected").value = 12;
+
+  $("rows").value = 3;
+
+  $("cols").value = 4;
+
+  $("fy").value = 350;
+
+  $("fs").value = 40;
+
+  $("modeInfo").textContent =
+
+  "Mouth mode detects one mouth per PNG.";
+
+ }else if(m === "eyebrows"){
+
+  $("expected").value = 10;
+
+  $("rows").value = 5;
+
+  $("cols").value = 2;
+
+  $("fy").value = 190;
+
+  $("fs").value = 65;
+
+  $("modeInfo").textContent =
+
+  "Eyebrows mode groups two eyebrows into one PNG.";
+
+ }else{
+
+  $("expected").value = 10;
+
+  $("rows").value = 5;
+
+  $("cols").value = 2;
+
+  $("fy").value = 235;
+
+  $("fs").value = 65;
+
+  $("modeInfo").textContent =
+
+  "Eyes mode groups two eyes into one PNG.";
+ }
+
+ $("preset").value = "auto";
+
+ $("matchSpacing").disabled = !isPair();
+
+ render();
+}
+
+$("mode").onchange = ()=>{
+
+ resetProject();
+
+ boxes = [];
+
+ updateMode();
+
+ renderSheet();
+
+ sync();
+
+ status(
+
+ "Asset type changed. Upload or detect the sheet again."
+
+ );
+};
+
+
+/* ===============================
+   CONNECTED COMPONENT DETECTION
+================================ */
+
+function findComponents(c,threshold){
+
+ const w = c.width;
+
+ const h = c.height;
+
+ const total = w*h;
+
+ if(total > 16000000){
+
+  throw new Error(
+
+  "Image is too large. Reduce it below 16 megapixels."
+
+  );
+ }
+
+ const ctx = c.getContext(
+
+ "2d",
+
+ {willReadFrequently:true}
+
+ );
+
+ const image = ctx.getImageData(0,0,w,h);
+
+ const p = image.data;
+
+ const labels = new Int32Array(total);
+
+ const queue = new Int32Array(total);
+
+ const components = [];
+
+ let id = 0;
+
+ for(let i=0;i<total;i++){
+
+  if(labels[i] || p[i*4+3]<threshold){
+
+   continue;
+  }
+
+  id++;
+
+  let head=0;
+
+  let tail=1;
+
+  queue[0]=i;
+
+  labels[i]=id;
+
+  let minX=w;
+
+  let minY=h;
+
+  let maxX=-1;
+
+  let maxY=-1;
+
+  let area=0;
+
+  while(head<tail){
+
+   const pos=queue[head++];
+
+   const x=pos%w;
+
+   const y=Math.floor(pos/w);
+
+   area++;
+
+   minX=Math.min(minX,x);
+
+   minY=Math.min(minY,y);
+
+   maxX=Math.max(maxX,x);
+
+   maxY=Math.max(maxY,y);
+
+   for(let dy=-1;dy<=1;dy++){
+
+    for(let dx=-1;dx<=1;dx++){
+
+     if(dx===0 && dy===0) continue;
+
+     const nx=x+dx;
+
+     const ny=y+dy;
+
+     if(nx<0 || nx>=w || ny<0 || ny>=h){
+
+      continue;
+     }
+
+     const n=ny*w+nx;
+
+     if(!labels[n] && p[n*4+3]>=threshold){
+
+      labels[n]=id;
+
+      queue[tail++]=n;
+     }
+    }
+   }
+  }
+
+  components.push({
+
+   id,
+
+   x:minX,
+
+   y:minY,
+
+   w:maxX-minX+1,
+
+   h:maxY-minY+1,
+
+   area,
+
+   cx:(minX+maxX)/2,
+
+   cy:(minY+maxY)/2
+
+  });
+ }
+
+ return {
+
+  components,
+
+  labels,
+
+  image,
+
+  width:w,
+
+  height:h
+
+ };
+}
+
+
+/* ===============================
+   DETECTION FILTERS
+================================ */
+
+function validObjects(result){
+
+ const area = Number($("minArea").value)||150;
+
+ const width = Number($("minWidth").value)||25;
+
+ const height = Number($("minHeight").value)||15;
+
+ return result.components.filter(o=>
+
+  o.area>=area &&
+
+  o.w>=width &&
+
+  o.h>=height
+
+ );
+}
+
+
+/* ===============================
+   SORT OBJECTS INTO ROWS
+================================ */
+
+function groupRows(objects){
+
+ if(!objects.length) return [];
+
+ const heights = objects
+
+ .map(o=>o.h)
+
+ .sort((a,b)=>a-b);
+
+ const median = heights[
+
+ Math.floor(heights.length/2)
+
+ ];
+
+ const tolerance = Math.max(10,median*.65);
+
+ const rows = [];
+
+ const sorted = [...objects].sort(
+
+ (a,b)=>a.cy-b.cy
+
+ );
+
+ for(const o of sorted){
+
+  let best=null;
+
+  let distance=Infinity;
+
+  for(const row of rows){
+
+   const d=Math.abs(o.cy-row.cy);
+
+   if(d<=tolerance && d<distance){
+
+    best=row;
+
+    distance=d;
+   }
+  }
+
+  if(best){
+
+   best.items.push(o);
+
+   best.cy=best.items.reduce(
+
+   (sum,item)=>sum+item.cy,0
+
+   )/best.items.length;
+
+  }else{
+
+   rows.push({
+
+    cy:o.cy,
+
+    items:[o]
+
+   });
+  }
+ }
+
+ rows.sort((a,b)=>a.cy-b.cy);
+
+ rows.forEach(row=>{
+
+  row.items.sort((a,b)=>a.cx-b.cx);
+
+ });
+
+ return rows;
+}
+
+
+/* ===============================
+   SMART PAIR DETECTION
+================================ */
+
+function createGroups(objects){
+
+ const rows = groupRows(objects);
+
+ const groups = [];
+
+ if(!isPair()){
+
+  for(const row of rows){
+
+   for(const o of row.items){
+
+    groups.push([o]);
+   }
+  }
+
+  return groups;
+ }
+
+ for(const row of rows){
+
+  if(row.items.length%2!==0){
+
+   throw new Error(
+
+   "An uneven number of objects was detected in a row. Adjust detection settings or use Grid Slicing."
+
+   );
+  }
+
+  for(let i=0;i<row.items.length;i+=2){
+
+   groups.push([
+
+    row.items[i],
+
+    row.items[i+1]
+
+   ]);
+  }
+ }
+
+ return groups;
+}
+
+
+/* ===============================
+   GROUP BOUNDING BOX
+================================ */
+
+function groupBounds(group){
+
+ const x=Math.min(...group.map(o=>o.x));
+
+ const y=Math.min(...group.map(o=>o.y));
+
+ const right=Math.max(
+
+ ...group.map(o=>o.x+o.w)
+
+ );
+
+ const bottom=Math.max(
+
+ ...group.map(o=>o.y+o.h)
+
+ );
+
+ return {
+
+  x,
+
+  y,
+
+  w:right-x,
+
+  h:bottom-y
+
+ };
+}
+
+
+/* ===============================
+   EXTRACT OBJECT OR PAIR
+================================ */
+
+function extractGroup(result,group){
+
+ const b=groupBounds(group);
+
+ const pad=3;
+
+ const x0=Math.max(0,b.x-pad);
+
+ const y0=Math.max(0,b.y-pad);
+
+ const x1=Math.min(
+
+ result.width,
+
+ b.x+b.w+pad
+
+ );
+
+ const y1=Math.min(
+
+ result.height,
+
+ b.y+b.h+pad
+
+ );
+
+ const w=x1-x0;
+
+ const h=y1-y0;
+
+ const out=makeCanvas(w,h);
+
+ const ctx=out.getContext("2d");
+
+ const dest=ctx.createImageData(w,h);
+
+ const src=result.image.data;
+
+ const labels=result.labels;
+
+ const ids=new Set(group.map(o=>o.id));
+
+ for(let y=0;y<h;y++){
+
+  for(let x=0;x<w;x++){
+
+   const sx=x+x0;
+
+   const sy=y+y0;
+
+   const p=sy*result.width+sx;
+
+   let keep=ids.has(labels[p]);
+
+   if(!keep && !labels[p] && src[p*4+3]>0){
+
+    for(let dy=-1;dy<=1 && !keep;dy++){
+
+     for(let dx=-1;dx<=1;dx++){
+
+      const nx=sx+dx;
+
+      const ny=sy+dy;
+
+      if(
+
+       nx<0 ||
+
+       ny<0 ||
+
+       nx>=result.width ||
+
+       ny>=result.height
+
+      ) continue;
+
+      if(ids.has(
+
+       labels[ny*result.width+nx]
+
+      )){
+
+       keep=true;
+
+       break;
+      }
+     }
+    }
+   }
+
+   if(!keep) continue;
+
+   const a=p*4;
+
+   const d=(y*w+x)*4;
+
+   dest.data[d]=src[a];
+
+   dest.data[d+1]=src[a+1];
+
+   dest.data[d+2]=src[a+2];
+
+   dest.data[d+3]=src[a+3];
+  }
+ }
+
+ ctx.putImageData(dest,0,0);
+
+ return trimCanvas(out);
+}
+
+
+/* ===============================
+   TRIM TRANSPARENT SPACE
+================================ */
+
+function trimCanvas(c){
+
+ const w=c.width;
+
+ const h=c.height;
+
+ const p=c.getContext("2d")
+
+ .getImageData(0,0,w,h).data;
+
+ let l=w;
+
+ let t=h;
+
+ let r=-1;
+
+ let b=-1;
+
+ for(let y=0;y<h;y++){
+
+  for(let x=0;x<w;x++){
+
+   if(p[(y*w+x)*4+3]>0){
+
+    l=Math.min(l,x);
+
+    t=Math.min(t,y);
+
+    r=Math.max(r,x);
+
+    b=Math.max(b,y);
+   }
+  }
+ }
+
+ if(r<l || b<t) return null;
+
+ const out=makeCanvas(r-l+1,b-t+1);
+
+ out.getContext("2d").drawImage(
+
+ c,
+
+ l,t,out.width,out.height,
+
+ 0,0,out.width,out.height
+
+ );
+
+ return out;
+}
+
+
+/* ===============================
+   ANALYZE INDIVIDUAL ASSET
+================================ */
+
+function analyze(c){
+
+ const result=findComponents(
+
+ c,
+
+ Number($("threshold").value)
+
+ );
+
+ const objects=validObjects(result)
+
+ .sort((a,b)=>b.area-a.area);
+
+ const w=c.width;
+
+ const h=c.height;
+
+ let pair=null;
+
+ if(isPair() && objects.length>=2){
+
+  pair=objects.slice(0,2)
+
+  .sort((a,b)=>a.cx-b.cx);
+ }
+
+ return {
+
+  width:w,
+
+  height:h,
+
+  ratio:h/w,
+
+  pair
+
+ };
+}
+
+
+/* ===============================
+   CLEAN INDIVIDUAL IMAGE
+================================ */
+
+function cleanImage(c){
+
+ if(!$("clean").checked){
+
+  return trimCanvas(c);
+ }
+
+ const result=findComponents(
+
+ c,
+
+ Number($("threshold").value)
+
+ );
+
+ const objects=validObjects(result)
+
+ .sort((a,b)=>b.area-a.area);
+
+ if(!objects.length){
+
+  return trimCanvas(c);
+ }
+
+ const count=isPair()?2:1;
+
+ return extractGroup(
+
+ result,
+
+ objects.slice(0,count)
+
+ );
+}
+
+
+/* ===============================
+   SMART MOUTH ANCHOR
+================================ */
+
+function mouthAnchor(c){
+
+ const w=c.width;
+
+ const h=c.height;
+
+ const p=c.getContext("2d")
+
+ .getImageData(0,0,w,h).data;
+
+ const center=Math.floor(w/2);
+
+ const radius=Math.max(
+
+ 1,
+
+ Math.round(w*.035)
+
+ );
+
+ const tops=[];
+
+ for(
+
+  let x=Math.max(0,center-radius);
+
+  x<=Math.min(w-1,center+radius);
+
+  x++
+
+ ){
+
+  for(let y=0;y<h;y++){
+
+   if(p[(y*w+x)*4+3]>=100){
+
+    tops.push(y);
+
+    break;
+   }
+  }
+ }
+
+ tops.sort((a,b)=>a-b);
+
+ return {
+
+  x:w/2,
+
+  y:tops.length?
+
+  tops[Math.floor(tops.length/2)]:
+
+  h*.12
+
+ };
+}
+
+
+/* ===============================
+   SMART PAIR ANCHOR
+================================ */
+
+function pairAnchor(s){
+
+ const pair=s.analysis.pair;
+
+ if(!pair){
+
+  return {
+
+   x:s.im.width/2,
+
+   y:s.im.height/2
+
+  };
+ }
+
+ const left=pair[0];
+
+ const right=pair[1];
+
+ return {
+
+  x:(left.cx+right.cx)/2,
+
+  y:(left.cy+right.cy)/2
+
+ };
+}
+
+
+/* ===============================
+   ESTIMATE SMART ANCHOR
+================================ */
+
+function estimateAnchor(s){
+
+ const method=$("alignment").value;
+
+ const w=s.im.width;
+
+ const h=s.im.height;
+
+ if(method==="center"){
+
+  return {x:w/2,y:h/2};
+ }
+
+ if(method==="top"){
+
+  return {x:w/2,y:0};
+ }
+
+ if(method==="bottom"){
+
+  return {x:w/2,y:h};
+ }
+
+ if(isPair()){
+
+  return pairAnchor(s);
+ }
+
+ return mouthAnchor(s.im);
+}
+
+
+/* ===============================
+   ADD SPRITE
+================================ */
+
+function addSprite(c,name){
+
+ if(!c) return;
+
+ const s={
+
+  im:c,
+
+  name,
+
+  pose:"custom",
+
+  analysis:analyze(c),
+
+  ax:0,
+
+  ay:0,
+
+  x:0,
+
+  y:0,
+
+  s:100,
+
+  r:0,
+
+  pairShift:0,
+
+  pairImage:null
+
+ };
+
+ const a=estimateAnchor(s);
+
+ s.ax=a.x;
+
+ s.ay=a.y;
+
+ sprites.push(s);
+}
+
+
+/* ===============================
+   MATCH PAIR SPACING
+
+   Moves both parts horizontally.
+   Does not stretch their shapes.
+================================ */
+
+function preparePair(s,targetDistance){
+
+ s.pairImage=null;
+
+ s.pairShift=0;
+
+ const pair=s.analysis.pair;
+
+ if(!pair || !targetDistance) return;
+
+ const left=pair[0];
+
+ const right=pair[1];
+
+ const distance=right.cx-left.cx;
+
+ const split=Math.round(
+
+ (left.x+left.w+right.x)/2
+
+ );
+
+ if(split<=0 || split>=s.im.width){
+
+  return;
+ }
+
+ if(left.x+left.w>right.x){
+
+  return;
+ }
+
+ let shift=(targetDistance-distance)/2;
+
+ const gap=right.x-(left.x+left.w);
+
+ shift=Math.max(shift,-gap/2);
+
+ shift=Math.round(shift);
+
+ if(!shift) return;
+
+ const extra=Math.max(0,shift);
+
+ const out=makeCanvas(
+
+ s.im.width+extra*2,
+
+ s.im.height
+
+ );
+
+ const ctx=out.getContext("2d");
+
+ ctx.drawImage(
+
+ s.im,
+
+ 0,0,split,s.im.height,
+
+ extra-shift,0,split,s.im.height
+
+ );
+
+ ctx.drawImage(
+
+ s.im,
+
+ split,0,
+
+ s.im.width-split,s.im.height,
+
+ split+extra+shift,0,
+
+ s.im.width-split,s.im.height
+
+ );
+
+ s.pairImage=out;
+
+ s.pairShift=extra;
+}
+
+function currentImage(s){
+
+ return s.pairImage || s.im;
+}
+
+function currentAX(s){
+
+ return s.ax+s.pairShift;
+}
+
+
+/* ===============================
+   SMART AUTO ALIGN ALL
+================================ */
+
+function smartAlign(){
+
+ if(!sprites.length) return;
+
+ stop();
+
+ stopPicking();
+
+ let targetDistance=0;
+
+ if(
+
+  isPair() &&
+
+  $("matchSpacing").checked &&
+
+  sprites[0].analysis.pair
+
+ ){
+
+  const p=sprites[0].analysis.pair;
+
+  targetDistance=p[1].cx-p[0].cx;
+ }
+
+ for(const s of sprites){
+
+  const a=estimateAnchor(s);
+
+  s.ax=a.x;
+
+  s.ay=a.y;
+
+  s.x=0;
+
+  s.y=0;
+
+  s.s=100;
+
+  s.r=0;
+
+  preparePair(s,targetDistance);
+ }
+
+ calculateCommonScale();
+
+ sync();
+}
+
+
+/* ===============================
+   COMMON SCALE
+
+   Same scale for every pose.
+================================ */
+
+function calculateCommonScale(){
+
+ let left=1;
+
+ let right=1;
+
+ let top=1;
+
+ let bottom=1;
+
+ for(const s of sprites){
+
+  const im=currentImage(s);
+
+  const ax=currentAX(s);
+
+  left=Math.max(left,ax);
+
+  right=Math.max(right,im.width-ax);
+
+  top=Math.max(top,s.ay);
+
+  bottom=Math.max(bottom,im.height-s.ay);
+ }
+
+ baseScale=Math.min(
+
+ 220/left,
+
+ 220/right,
+
+ (AY-20)/top,
+
+ (N-AY-20)/bottom
+
+ );
+}
+
+$("smartAlign").onclick=()=>{
+
+ smartAlign();
+
+ status(
+
+ "Smart alignment applied to all "+
+
+ sprites.length+
+
+ " sprites. Preview the poses to verify alignment."
+
+ );
+};
+
+
+/* ===============================
+   SHEET PREVIEW
+================================ */
 
 function renderSheet(){
 
-    if(!sheet){
+ if(!sheet){
 
-        $("sheetBox").style.display =
-            "none";
+  $("sheetBox").style.display="none";
 
-        return;
-    }
+  return;
+ }
 
-    $("sheetBox").style.display =
-        "block";
+ $("sheetBox").style.display="block";
 
-    const c = $("sheetPreview");
+ const c=$("sheetPreview");
 
-    const w = sheet.naturalWidth;
+ const w=sheet.naturalWidth;
 
-    const h = sheet.naturalHeight;
+ const h=sheet.naturalHeight;
 
-    const k = Math.min(
-        1,
-        1200/Math.max(w,h)
-    );
+ const k=Math.min(1,1200/Math.max(w,h));
 
-    c.width = Math.round(w*k);
+ c.width=Math.round(w*k);
 
-    c.height = Math.round(h*k);
+ c.height=Math.round(h*k);
 
-    const ctx = c.getContext("2d");
+ const ctx=c.getContext("2d");
 
-    ctx.clearRect(
-        0,0,c.width,c.height
-    );
+ ctx.clearRect(0,0,c.width,c.height);
 
-    ctx.drawImage(
-        sheet,
-        0,0,
-        c.width,c.height
-    );
+ ctx.drawImage(
 
-    ctx.strokeStyle = "#3cff91";
+ sheet,0,0,c.width,c.height
 
-    ctx.lineWidth = 2;
+ );
 
-    ctx.font = "bold 14px Arial";
+ ctx.strokeStyle="#36ef90";
 
-    detectedBoxes.forEach((b,i)=>{
+ ctx.lineWidth=2;
 
-        ctx.strokeRect(
+ ctx.font="bold 13px Arial";
 
-            b.x*k,
+ boxes.forEach((b,i)=>{
 
-            b.y*k,
+  ctx.strokeRect(
 
-            b.w*k,
+  b.x*k,b.y*k,b.w*k,b.h*k
 
-            b.h*k
-        );
+  );
 
-        ctx.fillStyle = "#168b60";
+  ctx.fillStyle="#168b60";
 
-        ctx.fillRect(
+  ctx.fillRect(b.x*k,b.y*k,25,18);
 
-            b.x*k,
+  ctx.fillStyle="white";
 
-            b.y*k,
+  ctx.fillText(
 
-            26,19
-        );
+  String(i+1),
 
-        ctx.fillStyle = "white";
+  b.x*k+4,
 
-        ctx.fillText(
+  b.y*k+13
 
-            String(i+1),
-
-            b.x*k+4,
-
-            b.y*k+14
-        );
-    });
+  );
+ });
 }
 
 
-/* =====================================
-   LOAD SPRITE SHEET
-===================================== */
+/* ===============================
+   FINISH IMPORT
+================================ */
 
-$("sheet").onchange = async e=>{
+function finishImport(){
 
-    try{
+ if(!sprites.length){
 
-        if(!e.target.files.length){
+  sync();
 
-            return;
-        }
+  status("No valid sprites found.");
 
-        sheet = await loadImage(
-            e.target.files[0]
-        );
+  return;
+ }
 
-        detectedBoxes = [];
+ selected=0;
 
-        renderSheet();
+ smartAlign();
 
-        status(
+ autoName();
 
-            "Sheet loaded: " +
+ sync();
 
-            sheet.naturalWidth +
+ status(
 
-            " × " +
+ sprites.length+
 
-            sheet.naturalHeight +
+ " sprites imported, aligned and named. Verify all poses before exporting."
 
-            ". Press Auto Detect Sprites."
-        );
+ );
+}
 
-    }catch(error){
 
-        status(error.message);
-    }
+/* ===============================
+   AUTOMATIC DETECTION
+================================ */
+
+async function detect(){
+
+ if(!sheet || busy) return;
+
+ busy=true;
+
+ $("detect").disabled=true;
+
+ status("Detecting complete facial assets...");
+
+ await new Promise(r=>setTimeout(r,40));
+
+ try{
+
+  const source=imageCanvas(sheet);
+
+  const result=findComponents(
+
+  source,
+
+  Number($("threshold").value)
+
+  );
+
+  let objects=validObjects(result);
+
+  const expected=clamp(
+
+  Math.round(Number($("expected").value)||1),
+
+  1,100
+
+  );
+
+  if(!objects.length){
+
+   throw new Error(
+
+   "No objects detected. Adjust the alpha threshold."
+
+   );
+  }
+
+  if(
+
+   objects.length===1 &&
+
+   expected>1 &&
+
+   objects[0].w>source.width*.9 &&
+
+   objects[0].h>source.height*.9
+
+  ){
+
+   throw new Error(
+
+   "Opaque background or connected objects detected. Use a transparent PNG."
+
+   );
+  }
+
+  objects.sort((a,b)=>b.area-a.area);
+
+  if($("limit").checked){
+
+   const wanted=expected*(isPair()?2:1);
+
+   objects=objects.slice(0,wanted);
+  }
+
+  const groups=createGroups(objects);
+
+  if(!groups.length){
+
+   throw new Error("No complete sprites found.");
+  }
+
+  resetProject();
+
+  boxes=[];
+
+  groups.forEach((group,i)=>{
+
+   const c=extractGroup(result,group);
+
+   boxes.push(groupBounds(group));
+
+   addSprite(
+
+   c,
+
+   prefix()+"_"+String(i+1).padStart(2,"0")
+
+   );
+  });
+
+  renderSheet();
+
+  finishImport();
+
+  if(
+
+   $("limit").checked &&
+
+   sprites.length!==expected
+
+  ){
+
+   status(
+
+   "Warning: expected "+expected+
+
+   " sprites, but detected "+sprites.length+
+
+   ". Check the sheet and detection settings."
+
+   );
+  }
+
+ }catch(error){
+
+  status(error.message);
+
+ }finally{
+
+  busy=false;
+
+  $("detect").disabled=false;
+ }
+}
+
+$("detect").onclick=detect;
+
+
+/* ===============================
+   LOAD SHEET
+================================ */
+
+$("sheet").onchange=async e=>{
+
+ if(!e.target.files.length || busy) return;
+
+ try{
+
+  sheet=await loadImage(e.target.files[0]);
+
+  boxes=[];
+
+  renderSheet();
+
+  status(
+
+  "Sheet loaded: "+
+
+  sheet.naturalWidth+" × "+
+
+  sheet.naturalHeight
+
+  );
+
+  if($("autoImport").checked){
+
+   await detect();
+  }
+
+ }catch(error){
+
+  status(error.message);
+ }
 };
 
 
-/* =====================================
-   AUTO DETECT SPRITES
-===================================== */
+/* ===============================
+   GRID SLICING
+================================ */
 
-$("detect").onclick = async ()=>{
+$("grid").onclick=()=>{
 
-    if(!sheet){
+ if(!sheet || busy) return;
 
-        status(
-            "Choose a sprite sheet first."
-        );
+ const rows=Number($("rows").value);
 
-        return;
-    }
+ const cols=Number($("cols").value);
 
-    const button = $("detect");
+ if(
 
-    button.disabled = true;
+  !Number.isInteger(rows) ||
 
-    status("Detecting complete objects...");
+  !Number.isInteger(cols) ||
 
-    /*
-      Let the browser display the
-      processing message first.
-    */
+  rows<1 ||
 
-    await new Promise(resolve=>
-        setTimeout(resolve,40)
-    );
+  cols<1 ||
 
-    try{
+  rows*cols>300
 
-        const source = imageCanvas(sheet);
+ ){
 
-        const threshold = clamp(
+  status("Invalid grid settings.");
 
-            Number($("threshold").value),
+  return;
+ }
 
-            1,255
-        );
+ resetProject();
 
-        const minArea = Math.max(
+ boxes=[];
 
-            1,
+ const sw=sheet.naturalWidth;
 
-            Number($("minArea").value)||150
-        );
+ const sh=sheet.naturalHeight;
 
-        const minWidth = Math.max(
+ for(let y=0;y<rows;y++){
 
-            1,
+  for(let x=0;x<cols;x++){
 
-            Number($("minWidth").value)||25
-        );
+   const l=Math.round(x*sw/cols);
 
-        const minHeight = Math.max(
+   const t=Math.round(y*sh/rows);
 
-            1,
+   const w=Math.round((x+1)*sw/cols)-l;
 
-            Number($("minHeight").value)||25
-        );
+   const h=Math.round((y+1)*sh/rows)-t;
 
-        const result = findComponents(
+   if(w<1 || h<1) continue;
 
-            source,
+   const c=makeCanvas(w,h);
 
-            threshold
-        );
+   c.getContext("2d").drawImage(
 
-        let objects =
-            result.components.filter(o=>
+   sheet,l,t,w,h,0,0,w,h
 
-                o.area>=minArea &&
+   );
 
-                o.w>=minWidth &&
+   const cleaned=cleanImage(c);
 
-                o.h>=minHeight
-            );
+   addSprite(
 
-        objects.sort(
-            (a,b)=>b.area-a.area
-        );
+   cleaned,
 
-        const found = objects.length;
+   prefix()+"_"+(y*cols+x+1)
 
-        const expected = clamp(
+   );
 
-            Math.round(
-                Number($("expected").value)||12
-            ),
+   boxes.push({x:l,y:t,w,h});
+  }
+ }
 
-            1,100
-        );
+ renderSheet();
 
-        if($("limitCount").checked){
+ finishImport();
 
-            objects = objects.slice(
-                0,expected
-            );
-        }
+ status(
 
-        objects = sortReadingOrder(
-            objects
-        );
+ sprites.length+
 
-        if(!objects.length){
+ " grid sprites imported. Check for cut edges."
 
-            status(
-
-                "No valid objects detected. " +
-
-                "Try reducing minimum area " +
-
-                "or alpha threshold."
-            );
-
-            return;
-        }
-
-        /*
-          A single object covering most
-          of the sheet can indicate an
-          opaque background or touching sprites.
-        */
-
-        if(
-
-            objects.length===1 &&
-
-            expected>1 &&
-
-            objects[0].w>
-                source.width*.9 &&
-
-            objects[0].h>
-                source.height*.9
-
-        ){
-
-            status(
-
-                "The sheet appears to have " +
-
-                "a connected background or " +
-
-                "touching objects. Use a " +
-
-                "transparent PNG or individual files."
-            );
-
-            return;
-        }
-
-        resetProject();
-
-        detectedBoxes = objects;
-
-        objects.forEach((o,i)=>{
-
-            const c = extractComponent(
-                result,o
-            );
-
-            addSprite(
-
-                c,
-
-                "mouth_"+(i+1)
-            );
-        });
-
-        renderSheet();
-
-        finishImport();
-
-        let message =
-
-            "Auto Detect complete: " +
-
-            sprites.length +
-
-            " sprites imported.";
-
-        if(found>sprites.length){
-
-            message +=
-
-                " Smaller objects were excluded.";
-        }
-
-        if(
-            $("limitCount").checked &&
-            sprites.length!==expected
-        ){
-
-            message +=
-
-                " WARNING: expected " +
-
-                expected +
-
-                " sprites. Adjust detection settings.";
-        }
-
-        message +=
-
-            " Check green boxes and all thumbnails.";
-
-        status(message);
-
-    }catch(error){
-
-        status(
-
-            "Detection error: " +
-
-            error.message
-        );
-
-    }finally{
-
-        button.disabled = false;
-    }
+ );
 };
 
 
-/* =====================================
-   GRID SLICING - ALTERNATIVE
-===================================== */
+/* ===============================
+   IMPORT INDIVIDUAL PNGS
+================================ */
 
-$("slice").onclick = ()=>{
+$("files").onchange=async e=>{
 
-    if(!sheet){
+ if(busy) return;
 
-        status("Choose a sprite sheet first.");
+ const files=Array.from(e.target.files);
 
-        return;
-    }
+ if(!files.length) return;
 
-    const rows = Number($("rows").value);
+ busy=true;
 
-    const cols = Number($("cols").value);
+ resetProject();
 
-    if(
+ try{
 
-        !Number.isInteger(rows) ||
+  files.sort((a,b)=>
 
-        !Number.isInteger(cols) ||
+   a.name.localeCompare(
 
-        rows<1 ||
+   b.name,undefined,{numeric:true}
 
-        cols<1 ||
+   )
 
-        rows*cols>300
+  );
 
-    ){
+  for(let i=0;i<files.length;i++){
 
-        status("Invalid rows or columns.");
+   status(
 
-        return;
-    }
+   "Importing "+(i+1)+" / "+files.length
 
-    resetProject();
+   );
 
-    detectedBoxes = [];
+   const im=await loadImage(files[i]);
 
-    const sw = sheet.naturalWidth;
+   const c=cleanImage(imageCanvas(im));
 
-    const sh = sheet.naturalHeight;
+   addSprite(
 
-    for(let y=0;y<rows;y++){
+   c,
 
-        for(let x=0;x<cols;x++){
+   files[i].name.replace(/\.[^.]+$/,"")
 
-            const l = Math.round(
-                x*sw/cols
-            );
+   );
+  }
 
-            const t = Math.round(
-                y*sh/rows
-            );
+  finishImport();
 
-            const w = Math.round(
-                (x+1)*sw/cols
-            )-l;
+ }catch(error){
 
-            const h = Math.round(
-                (y+1)*sh/rows
-            )-t;
+  sync();
 
-            if(w<1 || h<1){
+  status(error.message);
 
-                continue;
-            }
+ }finally{
 
-            const c = makeCanvas(w,h);
-
-            c.getContext("2d").drawImage(
-
-                sheet,
-
-                l,t,w,h,
-
-                0,0,w,h
-            );
-
-            const cleaned = cleanSingle(c);
-
-            addSprite(
-
-                cleaned,
-
-                "mouth_"+(y*cols+x+1)
-            );
-
-            detectedBoxes.push({
-
-                x:l,
-
-                y:t,
-
-                w:w,
-
-                h:h
-            });
-        }
-    }
-
-    renderSheet();
-
-    finishImport();
-
-    status(
-
-        sprites.length +
-
-        " grid sprites imported. " +
-
-        "Check for cut edges. Auto Detect " +
-
-        "is recommended for uneven sheets."
-    );
+  busy=false;
+ }
 };
 
 
-/* =====================================
-   IMPORT INDIVIDUAL PNG FILES
-===================================== */
+/* ===============================
+   EYEBROW SHAPE ANALYSIS
+================================ */
 
-$("files").onchange = async e=>{
+function eyebrowFeatures(s){
 
-    const files = Array.from(
-        e.target.files
-    );
+ const pair=s.analysis.pair;
 
-    if(!files.length){
+ if(!pair) return null;
 
-        return;
-    }
+ const c=s.im;
 
-    resetProject();
+ const p=c.getContext("2d")
 
-    try{
+ .getImageData(0,0,c.width,c.height).data;
 
-        files.sort((a,b)=>
+ function columnCenter(x,box){
 
-            a.name.localeCompare(
+  x=clamp(Math.round(x),0,c.width-1);
 
-                b.name,
+  let sum=0;
 
-                undefined,
+  let weight=0;
 
-                {numeric:true}
-            )
-        );
+  for(let y=box.y;y<box.y+box.h;y++){
 
-        for(let i=0;i<files.length;i++){
+   const a=p[(y*c.width+x)*4+3];
 
-            status(
+   if(a>=40){
 
-                "Importing " +
+    sum+=y*a;
 
-                (i+1) +
+    weight+=a;
+   }
+  }
 
-                " / " +
+  return weight?sum/weight:box.cy;
+ }
 
-                files.length
-            );
+ const l=pair[0];
 
-            const im = await loadImage(
-                files[i]
-            );
+ const r=pair[1];
 
-            const c = imageCanvas(im);
+ const lo=columnCenter(l.x+l.w*.15,l);
 
-            const cleaned = cleanSingle(c);
+ const li=columnCenter(l.x+l.w*.85,l);
 
-            const name =
-                files[i].name.replace(
-                    /\.[^.]+$/,
-                    ""
-                );
+ const ri=columnCenter(r.x+r.w*.15,r);
 
-            addSprite(cleaned,name);
-        }
+ const ro=columnCenter(r.x+r.w*.85,r);
 
-        finishImport();
+ const slope=(
 
-    }catch(error){
+ (li-lo)/l.w+
 
-        finishImport();
+ (ri-ro)/r.w
 
-        status(error.message);
-    }
+ )/2;
+
+ const arch=(
+
+ l.h/l.w+
+
+ r.h/r.w
+
+ )/2;
+
+ return {
+
+  slope,
+
+  arch,
+
+  asymmetry:Math.abs(
+
+  (li-lo)/l.w-
+
+  (ri-ro)/r.w
+
+  )
+
+ };
+}
+
+
+/* ===============================
+   EXPRESSION SUGGESTIONS
+
+   Geometry-based, not trained AI.
+================================ */
+
+function suggestPose(s,i){
+
+ if(i===0) return "neutral";
+
+ if(mode()==="eyebrows"){
+
+  const f=eyebrowFeatures(s);
+
+  if(!f) return "custom";
+
+  if(f.asymmetry>.16){
+
+   return "confused";
+  }
+
+  if(f.slope>.10){
+
+   return "angry";
+  }
+
+  if(f.slope<-.10){
+
+   return "sad";
+  }
+
+  if(f.arch>.27){
+
+   return "surprised";
+  }
+
+  return "neutral";
+ }
+
+ if(mode()==="eyes"){
+
+  const pair=s.analysis.pair;
+
+  const ratio=pair?
+
+  (pair[0].h/pair[0].w+
+
+   pair[1].h/pair[1].w)/2:
+
+  s.analysis.ratio;
+
+  if(ratio<.12) return "closed";
+
+  if(ratio<.24) return "half_closed";
+
+  if(ratio>.65) return "wide_open";
+
+  return "neutral";
+ }
+
+ const ratio=s.analysis.ratio;
+
+ if(ratio>.85) return "o";
+
+ if(ratio>.60) return "aa";
+
+ if(ratio<.35) return "mbp";
+
+ return "custom";
+}
+
+
+/* ===============================
+   AUTO NAMING
+================================ */
+
+function autoName(){
+
+ if(!sprites.length) return;
+
+ const preset=$("preset").value;
+
+ let names=null;
+
+ let message="";
+
+ if(preset==="lip12"){
+
+  if(sprites.length!==12){
+
+   $("nameStatus").textContent=
+
+   "Lip Sync preset requires 12 sprites.";
+
+   return;
+  }
+
+  names=LIP12;
+
+ }else if(preset==="emotion6"){
+
+  if(sprites.length!==6){
+
+   $("nameStatus").textContent=
+
+   "Expression preset requires 6 sprites.";
+
+   return;
+  }
+
+  names=EMOTION6;
+
+ }else if(preset==="emotion10"){
+
+  if(sprites.length!==10){
+
+   $("nameStatus").textContent=
+
+   "Expression preset requires 10 sprites.";
+
+   return;
+  }
+
+  names=EMOTION10;
+
+ }else if(preset==="auto"){
+
+  if(mode()==="mouth" && sprites.length===12){
+
+   names=LIP12;
+
+  }else{
+
+   names=sprites.map(suggestPose);
+  }
+ }
+
+ const used=new Set();
+
+ sprites.forEach((s,i)=>{
+
+  const pose=names?
+
+  names[i]:
+
+  "custom";
+
+  s.pose=pose;
+
+  let base=prefix()+"_"+(
+
+   pose==="custom"?
+
+   String(i+1).padStart(2,"0"):
+
+   pose
+
+  );
+
+  let name=base;
+
+  let number=2;
+
+  while(used.has(name)){
+
+   name=base+"_"+number++;
+  }
+
+  used.add(name);
+
+  s.name=name;
+ });
+
+ if(preset==="auto"){
+
+  message=
+
+  "Automatic suggestions applied. Shape analysis cannot reliably distinguish all emotions. Verify each name.";
+
+ }else if(preset==="custom"){
+
+  message="Numbered filenames applied.";
+
+ }else{
+
+  message=
+
+  "Names assigned by preset order, not visual recognition. Verify the original sprite order.";
+ }
+
+ $("nameStatus").textContent=message;
+
+ sync();
+}
+
+$("autoName").onclick=autoName;
+
+
+/* ===============================
+   EXPRESSION DROPDOWN
+================================ */
+
+$("expression").onchange=()=>{
+
+ const s=sprites[selected];
+
+ if(!s) return;
+
+ const pose=$("expression").value;
+
+ s.pose=pose;
+
+ if(pose!=="custom"){
+
+  s.name=prefix()+"_"+pose;
+ }
+
+ sync();
+};
+
+$("name").onchange=()=>{
+
+ const s=sprites[selected];
+
+ if(!s) return;
+
+ s.name=$("name").value.trim() ||
+
+ prefix()+"_"+(selected+1);
+
+ thumbs();
 };
 
 
-/* =====================================
+/* ===============================
    DRAW SPRITE
-===================================== */
+================================ */
 
 function drawSprite(ctx,s,alpha=1){
 
-    if(!s) return;
+ if(!s) return;
 
-    const k = baseScale*s.s/100;
+ const im=currentImage(s);
 
-    ctx.save();
+ const k=baseScale*s.s/100;
 
-    ctx.globalAlpha = alpha;
+ ctx.save();
 
-    ctx.translate(
+ ctx.globalAlpha=alpha;
 
-        AX+s.x,
+ ctx.translate(AX+s.x,AY+s.y);
 
-        AY+s.y
-    );
+ ctx.rotate(s.r*Math.PI/180);
 
-    ctx.rotate(
-        s.r*Math.PI/180
-    );
+ ctx.scale(k,k);
 
-    ctx.scale(k,k);
+ ctx.imageSmoothingEnabled=true;
 
-    ctx.imageSmoothingEnabled = true;
+ ctx.imageSmoothingQuality="high";
 
-    ctx.imageSmoothingQuality = "high";
+ ctx.drawImage(
 
-    ctx.drawImage(
+ im,
 
-        s.im,
+ -currentAX(s),
 
-        -s.ax,
+ -s.ay
 
-        -s.ay
-    );
+ );
 
-    ctx.restore();
+ ctx.restore();
 }
 
 
-/* =====================================
+/* ===============================
    FACE PREVIEW
-===================================== */
+================================ */
 
 function faceVisible(){
 
-    return face &&
-        $("showFace").checked;
+ return face && $("showFace").checked;
 }
-
 
 function drawFace(ctx){
 
-    if(!faceVisible()){
+ if(!faceVisible()) return;
 
-        return;
-    }
+ const k=Math.min(
 
-    const k = Math.min(
+ N/face.naturalWidth,
 
-        N/face.naturalWidth,
+ N/face.naturalHeight
 
-        N/face.naturalHeight
-    );
+ );
 
-    const w = face.naturalWidth*k;
+ const w=face.naturalWidth*k;
 
-    const h = face.naturalHeight*k;
+ const h=face.naturalHeight*k;
 
-    ctx.drawImage(
+ ctx.drawImage(
 
-        face,
+ face,
 
-        (N-w)/2,
+ (N-w)/2,
 
-        (N-h)/2,
+ (N-h)/2,
 
-        w,h
-    );
+ w,h
+
+ );
+}
+
+function faceTransform(ctx){
+
+ if(!faceVisible()) return;
+
+ ctx.translate(
+
+ Number($("fx").value),
+
+ Number($("fy").value)
+
+ );
+
+ const k=Number($("fs").value)/100;
+
+ ctx.scale(k,k);
+
+ ctx.translate(-AX,-AY);
 }
 
 
-function applyFaceTransform(ctx){
-
-    if(!faceVisible()){
-
-        return;
-    }
-
-    ctx.translate(
-
-        Number($("fx").value),
-
-        Number($("fy").value)
-    );
-
-    const k = Number(
-        $("fs").value
-    )/100;
-
-    ctx.scale(k,k);
-
-    ctx.translate(-AX,-AY);
-}
-
-
-/* =====================================
-   RENDER MAIN PREVIEW
-===================================== */
+/* ===============================
+   RENDER PREVIEW
+================================ */
 
 function render(){
 
-    const c = $("preview");
+ const c=$("preview");
 
-    const ctx = c.getContext("2d");
+ const ctx=c.getContext("2d");
 
-    ctx.clearRect(0,0,N,N);
+ ctx.clearRect(0,0,N,N);
 
-    drawFace(ctx);
+ drawFace(ctx);
 
-    ctx.save();
+ ctx.save();
 
-    applyFaceTransform(ctx);
+ faceTransform(ctx);
 
-    const s = sprites[selected];
+ if(
 
-    if(
+  $("ghost").checked &&
 
-        $("ghost").checked &&
+  selected!==0 &&
 
-        selected!==0 &&
+  sprites.length
 
-        sprites.length
+ ){
 
-    ){
+  drawSprite(
 
-        drawSprite(
+  ctx,
 
-            ctx,
+  sprites[0],
 
-            sprites[0],
+  Number($("opacity").value)/100
 
-            Number($("opacity").value)/100
-        );
-    }
+  );
+ }
 
-    drawSprite(ctx,s);
+ drawSprite(ctx,sprites[selected]);
 
-    if($("guides").checked){
+ if($("guides").checked){
 
-        ctx.strokeStyle = "#6aaaff";
+  ctx.strokeStyle="#6aaaff";
 
-        ctx.lineWidth = 1.2;
+  ctx.lineWidth=1;
 
-        ctx.setLineDash([6,5]);
+  ctx.setLineDash([6,5]);
 
-        ctx.beginPath();
+  ctx.beginPath();
 
-        ctx.moveTo(AX,0);
-        ctx.lineTo(AX,N);
+  ctx.moveTo(AX,0);
 
-        ctx.moveTo(0,AY);
-        ctx.lineTo(N,AY);
+  ctx.lineTo(AX,N);
 
-        ctx.stroke();
+  ctx.moveTo(0,AY);
 
-        ctx.setLineDash([]);
+  ctx.lineTo(N,AY);
 
-        ctx.fillStyle = "#ff4e58";
+  ctx.stroke();
 
-        ctx.beginPath();
+  ctx.setLineDash([]);
 
-        ctx.arc(
+  ctx.fillStyle="#ff4e58";
 
-            AX,AY,5,
+  ctx.beginPath();
 
-            0,Math.PI*2
-        );
+  ctx.arc(AX,AY,5,0,Math.PI*2);
 
-        ctx.fill();
+  ctx.fill();
+ }
 
-        /*
-          Yellow dot indicates actual
-          sprite anchor when offset is used.
-        */
+ ctx.restore();
 
-        if(
-            s &&
-            (s.x!==0 || s.y!==0)
-        ){
+ $("counter").textContent=sprites.length?
 
-            ctx.fillStyle = "#ffd45c";
+ (selected+1)+" / "+sprites.length:
 
-            ctx.beginPath();
-
-            ctx.arc(
-
-                AX+s.x,
-
-                AY+s.y,
-
-                4,
-
-                0,Math.PI*2
-            );
-
-            ctx.fill();
-        }
-    }
-
-    ctx.restore();
-
-    $("counter").textContent =
-
-        sprites.length ?
-
-        (selected+1)+" / "+sprites.length :
-
-        "0 sprites";
+ "0 sprites";
 }
 
 
-/* =====================================
-   THUMBNAILS
-===================================== */
+/* ===============================
+   SPRITE THUMBNAILS
+================================ */
 
 function thumbs(){
 
-    const root = $("items");
+ const root=$("items");
 
-    root.replaceChildren();
+ root.replaceChildren();
 
-    sprites.forEach((s,i)=>{
+ sprites.forEach((s,i)=>{
 
-        const button =
-            document.createElement("button");
+  const button=document.createElement("button");
 
-        button.className =
+  button.className=i===selected?
 
-            i===selected ?
+  "active":"";
 
-            "active" : "";
+  const c=makeCanvas(128,128);
 
-        const c = makeCanvas(128,128);
+  const ctx=c.getContext("2d");
 
-        const ctx = c.getContext("2d");
+  ctx.scale(.25,.25);
 
-        ctx.scale(.25,.25);
+  drawSprite(ctx,s);
 
-        drawSprite(ctx,s);
+  const name=document.createElement("span");
 
-        const name =
-            document.createElement("span");
+  name.className="itemName";
 
-        name.className = "itemName";
+  name.textContent=s.name;
 
-        name.textContent = s.name;
+  button.append(c,name);
 
-        button.append(c,name);
+  button.onclick=()=>{
 
-        button.onclick = ()=>{
+   stop();
 
-            stop();
+   stopPicking();
 
-            selected = i;
+   selected=i;
 
-            picking = false;
+   sync();
 
-            $("anchorButton")
-                .classList.remove("active");
+   $("preview").scrollIntoView({
 
-            sync();
+    behavior:"smooth",
 
-            $("preview").scrollIntoView({
+    block:"center"
 
-                behavior:"smooth",
+   });
+  };
 
-                block:"center"
-            });
-        };
-
-        root.append(button);
-    });
+  root.append(button);
+ });
 }
 
 
-/* =====================================
-   UPDATE CONTROLS
-===================================== */
-
-function updateValues(){
-
-    $("xv").textContent =
-        $("x").value;
-
-    $("yv").textContent =
-        $("y").value;
-
-    $("sv").textContent =
-        $("scale").value+"%";
-
-    $("rv").textContent =
-        $("rotation").value+"°";
-}
-
+/* ===============================
+   SYNC CONTROLS
+================================ */
 
 function sync(rebuild=true){
 
-    const s = sprites[selected];
+ const s=sprites[selected];
 
-    if(s){
+ $("x").value=s?s.x:0;
 
-        $("x").value = s.x;
+ $("y").value=s?s.y:0;
 
-        $("y").value = s.y;
+ $("scale").value=s?s.s:100;
 
-        $("scale").value = s.s;
+ $("rotation").value=s?s.r:0;
 
-        $("rotation").value = s.r;
+ $("name").value=s?s.name:"";
 
-        $("name").value = s.name;
+ $("expression").value=s?s.pose:"custom";
 
-    }else{
+ if(!$("expression").value){
 
-        $("x").value = 0;
+  $("expression").value="custom";
+ }
 
-        $("y").value = 0;
+ updateValues();
 
-        $("scale").value = 100;
+ render();
 
-        $("rotation").value = 0;
+ if(rebuild){
 
-        $("name").value = "";
-    }
+  thumbs();
 
-    updateValues();
+ }else{
 
-    render();
+  Array.from($("items").children)
 
-    if(rebuild){
+  .forEach((b,i)=>{
 
-        thumbs();
+   b.classList.toggle("active",i===selected);
 
-    }else{
+  });
+ }
+}
 
-        Array.from(
-            $("items").children
-        ).forEach((b,i)=>{
+function updateValues(){
 
-            b.classList.toggle(
+ $("xv").textContent=$("x").value;
 
-                "active",
+ $("yv").textContent=$("y").value;
 
-                i===selected
-            );
-        });
-    }
+ $("sv").textContent=$("scale").value+"%";
+
+ $("rv").textContent=$("rotation").value+"°";
 }
 
 
-/* =====================================
-   POSITION, SCALE AND ROTATION
-===================================== */
+/* ===============================
+   MANUAL CONTROLS
+================================ */
 
 for(const [id,key] of [
 
-    ["x","x"],
+ ["x","x"],
 
-    ["y","y"],
+ ["y","y"],
 
-    ["scale","s"],
+ ["scale","s"],
 
-    ["rotation","r"]
+ ["rotation","r"]
 
 ]){
 
-    $(id).oninput = ()=>{
+ $(id).oninput=()=>{
 
-        const s = sprites[selected];
+  const s=sprites[selected];
 
-        if(s){
+  if(s){
 
-            s[key] = Number(
-                $(id).value
-            );
-        }
+   s[key]=Number($(id).value);
+  }
 
-        updateValues();
+  updateValues();
 
-        render();
-    };
+  render();
+ };
 
-    $(id).onchange = thumbs;
+ $(id).onchange=thumbs;
 }
 
+$("reset").onclick=()=>{
 
-$("name").onchange = ()=>{
+ const s=sprites[selected];
 
-    if(sprites[selected]){
+ if(!s) return;
 
-        sprites[selected].name =
+ const a=estimateAnchor(s);
 
-            $("name").value.trim() ||
+ s.ax=a.x;
 
-            "sprite_"+(selected+1);
-    }
+ s.ay=a.y;
 
-    thumbs();
+ s.x=0;
+
+ s.y=0;
+
+ s.s=100;
+
+ s.r=0;
+
+ sync();
 };
 
 
-/* =====================================
-   NEXT AND PREVIOUS SPRITE
-===================================== */
-
-function changeSprite(step){
-
-    if(!sprites.length){
-
-        return;
-    }
-
-    stop();
-
-    picking = false;
-
-    $("anchorButton")
-        .classList.remove("active");
-
-    selected =
-
-        (
-            selected+
-
-            step+
-
-            sprites.length
-        )%sprites.length;
-
-    sync();
-}
-
-
-$("previous").onclick = ()=>{
-
-    changeSprite(-1);
-};
-
-
-$("next").onclick = ()=>{
-
-    changeSprite(1);
-};
-
-
-/* =====================================
+/* ===============================
    MANUAL ANCHOR PICKER
-===================================== */
+================================ */
 
-$("anchorButton").onclick = ()=>{
+$("pick").onclick=()=>{
 
-    if(!sprites.length){
+ if(!sprites.length) return;
 
-        return;
-    }
+ stop();
 
-    stop();
+ picking=!picking;
 
-    picking = !picking;
+ $("pick").classList.toggle(
 
-    $("anchorButton")
-        .classList.toggle(
+ "active",picking
 
-            "active",
+ );
 
-            picking
-        );
+ $("pick").textContent=picking?
 
-    $("anchorButton").textContent =
+ "Tap New Anchor":
 
-        picking ?
+ "Pick Anchor";
+};
 
-        "Tap Upper Lip" :
+$("preview").onclick=e=>{
 
-        "Pick Anchor";
+ const s=sprites[selected];
 
-    if(picking){
+ if(!picking || !s) return;
 
-        $("preview").scrollIntoView({
+ const rect=$("preview")
 
-            behavior:"smooth",
+ .getBoundingClientRect();
 
-            block:"center"
-        });
-    }
+ let x=(e.clientX-rect.left)*N/rect.width;
+
+ let y=(e.clientY-rect.top)*N/rect.height;
+
+ if(faceVisible()){
+
+  const k=Number($("fs").value)/100;
+
+  x=(x-Number($("fx").value))/k+AX;
+
+  y=(y-Number($("fy").value))/k+AY;
+ }
+
+ const k=baseScale*s.s/100;
+
+ const dx=x-AX-s.x;
+
+ const dy=y-AY-s.y;
+
+ const angle=-s.r*Math.PI/180;
+
+ const lx=dx*Math.cos(angle)-dy*Math.sin(angle);
+
+ const ly=dx*Math.sin(angle)+dy*Math.cos(angle);
+
+ s.ax=clamp(
+
+ s.ax+lx/k,
+
+ 0,s.im.width
+
+ );
+
+ s.ay=clamp(
+
+ s.ay+ly/k,
+
+ 0,s.im.height
+
+ );
+
+ s.x=0;
+
+ s.y=0;
+
+ stopPicking();
+
+ sync();
 };
 
 
-$("preview").onclick = e=>{
+/* ===============================
+   NAVIGATION
+================================ */
 
-    const s = sprites[selected];
+function navigate(step){
 
-    if(!picking || !s){
+ if(!sprites.length) return;
 
-        return;
-    }
+ stop();
 
-    const rect =
-        $("preview").getBoundingClientRect();
+ stopPicking();
 
-    let x =
+ selected=(
 
-        (e.clientX-rect.left)*N/rect.width;
+ selected+step+sprites.length
 
-    let y =
+ )%sprites.length;
 
-        (e.clientY-rect.top)*N/rect.height;
-
-    if(faceVisible()){
-
-        const k = Number(
-            $("fs").value
-        )/100;
-
-        x =
-
-            (x-Number($("fx").value))/k+AX;
-
-        y =
-
-            (y-Number($("fy").value))/k+AY;
-    }
-
-    const k = baseScale*s.s/100;
-
-    const dx = x-AX-s.x;
-
-    const dy = y-AY-s.y;
-
-    const angle = -s.r*Math.PI/180;
-
-    const localX =
-
-        dx*Math.cos(angle)-
-
-        dy*Math.sin(angle);
-
-    const localY =
-
-        dx*Math.sin(angle)+
-
-        dy*Math.cos(angle);
-
-    s.ax = clamp(
-
-        s.ax+localX/k,
-
-        0,
-
-        s.im.width
-    );
-
-    s.ay = clamp(
-
-        s.ay+localY/k,
-
-        0,
-
-        s.im.height
-    );
-
-    s.x = 0;
-
-    s.y = 0;
-
-    picking = false;
-
-    $("anchorButton")
-        .classList.remove("active");
-
-    $("anchorButton").textContent =
-        "Pick Anchor";
-
-    sync();
-};
-
-
-/* =====================================
-   AUTO ALIGN AND RESET
-===================================== */
-
-function resetSprite(s){
-
-    const anchor =
-        estimateAnchor(s.im);
-
-    s.ax = anchor.x;
-
-    s.ay = anchor.y;
-
-    s.x = 0;
-
-    s.y = 0;
-
-    s.s = 100;
-
-    s.r = 0;
+ sync();
 }
 
+$("prev").onclick=()=>navigate(-1);
 
-$("reset").onclick = ()=>{
+$("next").onclick=()=>navigate(1);
 
-    stop();
+$("delete").onclick=()=>{
 
-    if(sprites[selected]){
+ if(!sprites.length) return;
 
-        resetSprite(
-            sprites[selected]
-        );
-    }
+ if(!confirm("Delete selected sprite?")) return;
 
-    sync();
+ stop();
+
+ stopPicking();
+
+ sprites.splice(selected,1);
+
+ selected=Math.max(
+
+ 0,
+
+ Math.min(selected,sprites.length-1)
+
+ );
+
+ sync();
 };
 
 
-$("auto").onclick = ()=>{
+/* ===============================
+   FACE CONTROLS
+================================ */
 
-    if(!sprites.length){
+$("face").onchange=async e=>{
 
-        return;
-    }
+ try{
 
-    stop();
+  face=e.target.files.length?
 
-    if(!confirm(
+  await loadImage(e.target.files[0]):
 
-        "Reset all sprite positions " +
+  null;
 
-        "and apply estimated anchors?"
-    )){
+  render();
 
-        return;
-    }
+  $("preview").scrollIntoView({
 
-    sprites.forEach(resetSprite);
+   behavior:"smooth",
 
-    sync();
+   block:"center"
 
-    status(
+  });
 
-        "Automatic anchors applied. " +
+ }catch(error){
 
-        "Check each sprite manually."
-    );
+  status(error.message);
+ }
 };
 
+$("clearFace").onclick=()=>{
 
-/* =====================================
-   DELETE SELECTED SPRITE
-===================================== */
+ face=null;
 
-$("remove").onclick = ()=>{
+ $("face").value="";
 
-    if(!sprites.length){
-
-        return;
-    }
-
-    stop();
-
-    if(!confirm(
-
-        "Delete "+
-
-        sprites[selected].name+
-
-        "?"
-    )){
-
-        return;
-    }
-
-    sprites.splice(selected,1);
-
-    selected = Math.max(
-
-        0,
-
-        Math.min(
-
-            selected,
-
-            sprites.length-1
-        )
-    );
-
-    sync();
+ render();
 };
-
-
-/* =====================================
-   FACE REFERENCE CONTROLS
-===================================== */
-
-$("face").onchange = async e=>{
-
-    try{
-
-        face = e.target.files.length ?
-
-            await loadImage(
-                e.target.files[0]
-            ) :
-
-            null;
-
-        render();
-
-        $("preview").scrollIntoView({
-
-            behavior:"smooth",
-
-            block:"center"
-        });
-
-    }catch(error){
-
-        status(error.message);
-    }
-};
-
-
-$("clearFace").onclick = ()=>{
-
-    face = null;
-
-    $("face").value = "";
-
-    render();
-};
-
 
 for(const id of [
 
-    "guides",
+ "guides",
 
-    "ghost",
+ "ghost",
 
-    "opacity",
+ "opacity",
 
-    "showFace",
+ "showFace",
 
-    "fx",
+ "fx",
 
-    "fy",
+ "fy",
 
-    "fs"
+ "fs"
 
 ]){
 
-    $(id).oninput = render;
+ $(id).oninput=render;
 }
 
+$("threshold").oninput=()=>{
 
-$("threshold").oninput = ()=>{
+ $("thresholdValue").textContent=
 
-    $("thresholdValue").textContent =
-
-        $("threshold").value;
+ $("threshold").value;
 };
 
 
-/* =====================================
+/* ===============================
    ANIMATION PREVIEW
-===================================== */
+================================ */
 
 function play(){
 
-    stop();
+ stop();
 
-    if(!sprites.length){
+ stopPicking();
 
-        return;
-    }
+ if(!sprites.length) return;
 
-    picking = false;
+ const fps=Number($("speed").value);
 
-    $("anchorButton")
-        .classList.remove("active");
+ timer=setInterval(()=>{
 
-    $("anchorButton").textContent =
-        "Pick Anchor";
+  selected=(selected+1)%sprites.length;
 
-    const fps = Number(
-        $("speed").value
-    );
+  sync(false);
 
-    timer = setInterval(()=>{
-
-        selected =
-
-            (selected+1)%sprites.length;
-
-        sync(false);
-
-    },1000/fps);
+ },1000/fps);
 }
 
+$("play").onclick=()=>{
 
-$("play").onclick = ()=>{
+ play();
 
-    play();
+ $("preview").scrollIntoView({
 
-    $("preview").scrollIntoView({
+  behavior:"smooth",
 
-        behavior:"smooth",
+  block:"center"
 
-        block:"center"
-    });
+ });
+};
+
+$("stop").onclick=stop;
+
+$("speed").oninput=()=>{
+
+ $("speedValue").textContent=
+
+ $("speed").value+" FPS";
+
+ if(timer) play();
 };
 
 
-$("stop").onclick = stop;
-
-
-$("speed").oninput = ()=>{
-
-    $("speedValue").textContent =
-
-        $("speed").value+" FPS";
-
-    if(timer){
-
-        play();
-    }
-};
-
-
-/* =====================================
-   AUTOMATIC LIP SYNC FILENAMES
-===================================== */
-
-$("rename").onclick = ()=>{
-
-    if(sprites.length!==12){
-
-        exportStatus(
-
-            "This naming preset requires exactly 12 sprites."
-        );
-
-        return;
-    }
-
-    if(!confirm(
-
-        "Apply lip sync names in current sprite order?"
-    )){
-
-        return;
-    }
-
-    const names = [
-
-        "neutral",
-
-        "aa",
-
-        "e",
-
-        "i",
-
-        "o",
-
-        "oo",
-
-        "mbp",
-
-        "fv",
-
-        "l",
-
-        "sz",
-
-        "td",
-
-        "smile"
-    ];
-
-    sprites.forEach((s,i)=>{
-
-        s.name = names[i];
-    });
-
-    sync();
-
-    exportStatus(
-
-        "Lip sync filenames applied. " +
-
-        "Verify pose order before exporting."
-    );
-};
-
-
-/* =====================================
-   CHECK EXPORT BOUNDS
-===================================== */
+/* ===============================
+   EXPORT BOUNDARY CHECK
+================================ */
 
 function spriteFits(s){
 
-    const k = baseScale*s.s/100;
+ const im=currentImage(s);
 
-    const angle = s.r*Math.PI/180;
+ const ax=currentAX(s);
 
-    const corners = [
+ const k=baseScale*s.s/100;
 
-        [-s.ax,-s.ay],
+ const angle=s.r*Math.PI/180;
 
-        [s.im.width-s.ax,-s.ay],
+ const corners=[
 
-        [-s.ax,s.im.height-s.ay],
+  [-ax,-s.ay],
 
-        [
-            s.im.width-s.ax,
-            s.im.height-s.ay
-        ]
-    ];
+  [im.width-ax,-s.ay],
 
-    for(const [x,y] of corners){
+  [-ax,im.height-s.ay],
 
-        const px =
+  [im.width-ax,im.height-s.ay]
 
-            AX+s.x+
+ ];
 
-            k*(
-                x*Math.cos(angle)-
+ for(const [x,y] of corners){
 
-                y*Math.sin(angle)
-            );
+  const px=AX+s.x+k*(
 
-        const py =
+   x*Math.cos(angle)-y*Math.sin(angle)
 
-            AY+s.y+
+  );
 
-            k*(
-                x*Math.sin(angle)+
+  const py=AY+s.y+k*(
 
-                y*Math.cos(angle)
-            );
+   x*Math.sin(angle)+y*Math.cos(angle)
 
-        if(
+  );
 
-            px<0 ||
+  if(px<0 || py<0 || px>N || py>N){
 
-            py<0 ||
+   return false;
+  }
+ }
 
-            px>N ||
-
-            py>N
-
-        ){
-
-            return false;
-        }
-    }
-
-    return true;
+ return true;
 }
 
 
-/* =====================================
+/* ===============================
    EXPORT HELPERS
-===================================== */
-
-function safeName(name){
-
-    return name.replace(
-
-        /[^a-zA-Z0-9_-]/g,
-
-        "_"
-
-    ) || "sprite";
-}
-
+================================ */
 
 function renderOutput(s){
 
-    const c = makeCanvas(N,N);
+ const c=makeCanvas(N,N);
 
-    const ctx = c.getContext("2d");
+ const ctx=c.getContext("2d");
 
-    ctx.clearRect(0,0,N,N);
+ drawSprite(ctx,s);
 
-    drawSprite(ctx,s);
-
-    return c;
+ return c;
 }
-
 
 function toPNG(c){
 
-    return new Promise(
-        (resolve,reject)=>{
+ return new Promise((resolve,reject)=>{
 
-            c.toBlob(blob=>{
+  c.toBlob(blob=>{
 
-                if(blob){
+   if(blob){
 
-                    resolve(blob);
+    resolve(blob);
 
-                }else{
+   }else{
 
-                    reject(
-                        new Error(
-                            "PNG export failed"
-                        )
-                    );
-                }
+    reject(new Error("PNG export failed"));
+   }
 
-            },"image/png");
-        }
-    );
+  },"image/png");
+
+ });
 }
 
+function safeName(name){
+
+ return name.replace(
+
+ /[^a-zA-Z0-9_-]/g,"_"
+
+ ) || "sprite";
+}
 
 function download(blob,name){
 
-    const url =
-        URL.createObjectURL(blob);
+ const url=URL.createObjectURL(blob);
 
-    const a =
-        document.createElement("a");
+ const a=document.createElement("a");
 
-    a.href = url;
+ a.href=url;
 
-    a.download = name;
+ a.download=name;
 
-    document.body.appendChild(a);
+ document.body.appendChild(a);
 
-    a.click();
+ a.click();
 
-    a.remove();
+ a.remove();
 
-    setTimeout(()=>{
+ setTimeout(()=>{
 
-        URL.revokeObjectURL(url);
+  URL.revokeObjectURL(url);
 
-    },15000);
+ },15000);
 }
 
 
-/* =====================================
+/* ===============================
    EXPORT SINGLE PNG
-===================================== */
+================================ */
 
-$("exportOne").onclick = async ()=>{
+$("exportOne").onclick=async()=>{
 
-    stop();
+ stop();
 
-    const s = sprites[selected];
+ const s=sprites[selected];
 
-    if(!s){
+ if(!s){
 
-        exportStatus("Select a sprite first.");
+  exportStatus("Select a sprite first.");
 
-        return;
-    }
+  return;
+ }
 
-    if(!spriteFits(s)){
+ if(!spriteFits(s)){
 
-        exportStatus(
+  exportStatus(
 
-            "Selected sprite extends outside " +
+  "Sprite exceeds canvas boundaries. Reduce scale."
 
-            "the canvas. Reduce scale or adjust position."
-        );
+  );
 
-        return;
-    }
+  return;
+ }
 
-    try{
+ try{
 
-        const blob = await toPNG(
+  const blob=await toPNG(renderOutput(s));
 
-            renderOutput(s)
-        );
+  download(blob,safeName(s.name)+".png");
 
-        download(
+  exportStatus("PNG exported successfully.");
 
-            blob,
+ }catch(error){
 
-            safeName(s.name)+".png"
-        );
-
-        exportStatus(
-
-            "Selected PNG exported: 512 × 512."
-        );
-
-    }catch(error){
-
-        exportStatus(error.message);
-    }
+  exportStatus(error.message);
+ }
 };
 
 
-/* =====================================
-   EXPORT ALL SPRITES AS ZIP
-===================================== */
+/* ===============================
+   EXPORT ZIP + MANIFEST
+================================ */
 
-$("export").onclick = async ()=>{
+$("export").onclick=async()=>{
 
-    stop();
+ stop();
 
-    if(!sprites.length){
+ if(!sprites.length || busy) return;
 
-        exportStatus(
+ if(!window.JSZip){
 
-            "Import sprites first."
-        );
+  exportStatus(
 
-        return;
-    }
+  "ZIP library unavailable. Check internet and reload."
 
-    if(!window.JSZip){
+  );
 
-        exportStatus(
+  return;
+ }
 
-            "ZIP library unavailable. " +
+ const outside=sprites.filter(s=>!spriteFits(s));
 
-            "Check internet and reload."
-        );
+ if(outside.length){
 
-        return;
-    }
+  exportStatus(
 
-    const outside = sprites.filter(
+  "Export stopped. Sprites outside canvas: "+
 
-        s=>!spriteFits(s)
-    );
+  outside.map(s=>s.name).join(", ")
 
-    if(outside.length){
+  );
 
-        exportStatus(
+  return;
+ }
 
-            "Export stopped. These sprites " +
+ busy=true;
 
-            "extend outside the canvas: "+
+ $("export").disabled=true;
 
-            outside.map(s=>s.name).join(", ")+
+ try{
 
-            ". Reduce scale or adjust position."
-        );
+  const zip=new JSZip();
 
-        return;
-    }
+  const used=new Set();
 
-    $("export").disabled = true;
+  const manifest={
 
-    try{
+   version:"1.2",
 
-        const zip = new JSZip();
+   assetType:mode(),
 
-        const used = new Set();
+   width:512,
 
-        for(let i=0;i<sprites.length;i++){
+   height:512,
 
-            const s = sprites[i];
+   anchorX:AX,
 
-            exportStatus(
+   anchorY:AY,
 
-                "Exporting " +
+   commonScale:baseScale,
 
-                (i+1) +
+   namesRequireVerification:true,
 
-                " / " +
+   sprites:[]
 
-                sprites.length
-            );
+  };
 
-            const c = renderOutput(s);
+  for(let i=0;i<sprites.length;i++){
 
-            const blob = await toPNG(c);
+   const s=sprites[i];
 
-            const base = safeName(s.name);
+   exportStatus(
 
-            let name = base;
+   "Exporting "+(i+1)+" / "+sprites.length
 
-            let count = 2;
+   );
 
-            while(used.has(name)){
+   const base=safeName(s.name);
 
-                name =
+   let name=base;
 
-                    base+"_"+count++;
-            }
+   let number=2;
 
-            used.add(name);
+   while(used.has(name)){
 
-            zip.file(
+    name=base+"_"+number++;
+   }
 
-                name+".png",
+   used.add(name);
 
-                blob
-            );
-        }
+   const filename=name+".png";
 
-        const blob =
-            await zip.generateAsync({
+   const blob=await toPNG(renderOutput(s));
 
-                type:"blob"
+   zip.file(filename,blob);
 
-            },metadata=>{
+   manifest.sprites.push({
 
-                exportStatus(
+    file:filename,
 
-                    "Creating ZIP: "+
+    pose:s.pose,
 
-                    Math.round(
-                        metadata.percent
-                    )+"%"
-                );
-            });
+    anchorX:AX,
 
-        download(
+    anchorY:AY,
 
-            blob,
+    offsetX:s.x,
 
-            "my-story-sprites-v1.1.zip"
-        );
+    offsetY:s.y,
 
-        exportStatus(
+    scale:s.s/100,
 
-            "Export complete: " +
+    rotation:s.r
 
-            sprites.length +
+   });
+  }
 
-            " transparent PNGs, " +
+  zip.file(
 
-            "512 × 512 pixels each."
-        );
+  "manifest.json",
 
-    }catch(error){
+  JSON.stringify(manifest,null,2)
 
-        exportStatus(error.message);
+  );
 
-    }finally{
+  const blob=await zip.generateAsync({
 
-        $("export").disabled = false;
-    }
+   type:"blob"
+
+  },metadata=>{
+
+   exportStatus(
+
+   "Creating ZIP: "+
+
+   Math.round(metadata.percent)+"%"
+
+   );
+  });
+
+  download(
+
+  blob,
+
+  "my-story-"+mode()+"-v1.2.zip"
+
+  );
+
+  exportStatus(
+
+  "Export complete: "+sprites.length+
+
+  " transparent PNGs, 512 × 512, plus manifest.json."
+
+  );
+
+ }catch(error){
+
+  exportStatus(error.message);
+
+ }finally{
+
+  busy=false;
+
+  $("export").disabled=false;
+ }
 };
 
 
-/* =====================================
+/* ===============================
    INITIALIZE
-===================================== */
+================================ */
+
+updateMode();
 
 sync();
 
